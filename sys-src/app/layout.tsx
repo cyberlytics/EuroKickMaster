@@ -17,7 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={inter.className} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <nav>
           <ul style={{ listStyle: 'none', display: 'flex', gap: '1em' }}>
             <li>
