@@ -17,9 +17,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <nav>
-          <ul style={{ listStyle: 'none', display: 'flex', gap: '1em' }}>
+      <body className={inter.className} style={{ margin: 0, padding: 0 }}>
+        <nav style={{ width: '100%', backgroundColor: '#333', padding: '1em 0', textAlign: 'center' }}>
+          <ul style={{ listStyle: 'none', display: 'flex', justifyContent: 'center', gap: '1em', margin: 0, padding: 0 }}>
             <li>
               <Link href="/kotree">Turnierbaum</Link>
             </li>
