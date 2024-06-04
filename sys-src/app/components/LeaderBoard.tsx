@@ -1,0 +1,57 @@
+import * as React from 'react';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
+import Paper from '@mui/material/Paper';
+import { UUID, randomUUID } from 'crypto';
+
+function createMockPlayer(
+  id: UUID,
+  name: string,
+  points: number,
+) {
+  return { id, name, points };
+}
+
+const rows = [
+  createMockPlayer(randomUUID(),'Hans Sarpei', 21),
+  createMockPlayer(randomUUID(),'Nico Schulz', 7),
+  createMockPlayer(randomUUID(),'Olaf Scholz', 19),
+  createMockPlayer(randomUUID(),'Percy Jackson', 14),
+  createMockPlayer(randomUUID(),'Shrek', 9),
+];
+
+const sortedRows = rows.sort((player1, player2) => player2.points - player1.points)
+
+export default function LeaderboardTable() {
+  return (
+    <TableContainer style={{maxWidth: "fit-content"}} component={Paper}>
+      <Table sx={{ maxWidth: "fit-content"}} >
+        <TableHead>
+          <TableRow>
+            <TableCell align='left'>Rang</TableCell>
+            <TableCell align="left">Name</TableCell>
+            <TableCell align="left">Punkte</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {sortedRows.map((row,index) => (
+            <TableRow
+              key={row.id}
+              sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+            >
+              <TableCell component="th" scope="row">
+                {index+1+'.'}
+              </TableCell>
+              <TableCell align="left">{row.name}</TableCell>
+              <TableCell align="left">{row.points}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </TableContainer>
+  );
+}
