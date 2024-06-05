@@ -6,23 +6,11 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import { UUID, randomUUID } from 'crypto';
+import { allPlayersQuery } from '../server/db/schema';
 
-function createMockPlayer(
-  id: UUID,
-  name: string,
-  points: number,
-) {
-  return { id, name, points };
-}
 
-const rows = [
-  createMockPlayer(randomUUID(),'Hans Sarpei', 21),
-  createMockPlayer(randomUUID(),'Nico Schulz', 7),
-  createMockPlayer(randomUUID(),'Olaf Scholz', 19),
-  createMockPlayer(randomUUID(),'Percy Jackson', 14),
-  createMockPlayer(randomUUID(),'Shrek', 9),
-];
+
+const rows = allPlayersQuery;
 
 const sortedRows = rows.sort((player1, player2) => player2.points - player1.points)
 
@@ -40,7 +28,7 @@ export default function LeaderboardTable() {
         <TableBody>
           {sortedRows.map((row,index) => (
             <TableRow
-              key={row.id}
+              key={row.userId}
               sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
             >
               <TableCell component="th" scope="row">
