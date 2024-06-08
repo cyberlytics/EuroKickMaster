@@ -6,7 +6,7 @@ const LoginPage = () => {
   return (
     <div className={styles.loginPage}>
       <div className={styles.centered}>
-        <SignIn />
+        <SignIn routing="hash" />
       </div>
     </div>
   );
