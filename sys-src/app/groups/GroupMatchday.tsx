@@ -18,7 +18,7 @@ interface MatchdayProps {
 
 const Matchday = ({ matchday, group, matches }: MatchdayProps) => {
   return (
-    <Card variant="outlined" sx={{ marginBottom: 2 }}>
+    <Card variant="outlined" sx={{ marginTop: 2 }}>
       <CardContent>
         <Typography variant="h5" component="div">
           {`Spieltag ${matchday} - Gruppe ${group}`}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Table,
   TableBody,
@@ -9,7 +9,7 @@ import {
   Paper,
   Typography,
   Box,
-} from '@mui/material';
+} from "@mui/material";
 
 interface Team {
   name: string;
@@ -24,18 +24,22 @@ interface GroupProps {
 
 const Group = ({ groupName, teams }: GroupProps) => {
   return (
-    <Box component={Paper} px={2} pt={2}>
+    <Box component={Paper} px={2} pt={2} sx={{ marginBottom: 2 }}>
       <Typography variant="h4" gutterBottom>
         {groupName}
       </Typography>
-      <TableContainer >
+      <TableContainer>
         <Table>
           <TableHead>
             <TableRow>
               <TableCell className="font-semibold">Platzierung</TableCell>
               <TableCell className="font-semibold">Mannschaft</TableCell>
-              <TableCell className="font-semibold" align="right">Punkte</TableCell>
-              <TableCell className="font-semibold" align="right">Tordifferenz</TableCell>
+              <TableCell className="font-semibold" align="right">
+                Punkte
+              </TableCell>
+              <TableCell className="font-semibold" align="right">
+                Tordifferenz
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>

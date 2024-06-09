@@ -1,7 +1,7 @@
-'use client'
-import React from 'react';
-import { Button } from '@mui/material';
-import { styled } from '@mui/system';
+"use client";
+import React from "react";
+import { Button } from "@mui/material";
+import { styled } from "@mui/system";
 
 interface BetButtonProps {
   selected: boolean;
@@ -10,15 +10,15 @@ interface BetButtonProps {
 }
 
 const StyledButton = styled(Button)<{ selected: boolean }>(({ selected }) => ({
-  backgroundColor: selected ? 'green' : 'black',
-  color: 'white',
-  borderColor: selected ? 'lightgreen' : 'black',
-  minWidth: '36px',
-  minHeight: '36px',
-  maxWidth: '36px',
-  maxHeight: '36px',
-  '&:hover': {
-    backgroundColor: selected ? 'green' : 'black',
+  backgroundColor: selected ? "green" : "black",
+  color: "white",
+  borderColor: selected ? "lightgreen" : "black",
+  minWidth: "36px",
+  minHeight: "36px",
+  maxWidth: "36px",
+  maxHeight: "36px",
+  "&:hover": {
+    backgroundColor: selected ? "green" : "black",
   },
 }));
 

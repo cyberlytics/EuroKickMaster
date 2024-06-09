@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { Grid, Typography, Box } from "@mui/material";
 import BetButton from "./BetButton";
-import { MatchProps } from "./GroupRanking";
+import { MatchProps } from "./GroupMatchday";
 
 interface Props {
   matches: MatchProps[];

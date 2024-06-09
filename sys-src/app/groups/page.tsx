@@ -1,18 +1,41 @@
-import React from "react";
+"use client";
+import React, { useState } from "react";
 import GroupRanking from "./GroupRanking";
 import GroupMatchday from "./GroupMatchday";
+import { Card, Typography } from "@mui/material";
+import DefaultButton from "../components/DefaultButton";
 
 const GroupStage = () => {
+  const handleShowDetails = () => {
+    if (matchdayvisible) {
+      setButtonText("Show Details");
+      setMatchdayVisibility(false);
+    } else {
+      setButtonText("Show Less");
+      setMatchdayVisibility(true);
+    }
+  };
+  const [matchdayvisible, setMatchdayVisibility] = useState(false);
+  const [buttonText, setButtonText] = useState("Show Details");
+
   return (
-    <div>
-      Group Stage
-      <>
-        {matchdaysGroupA.map((matchday, index) => (
-          <GroupMatchday key={index} {...matchday} />
-        ))}
-        <GroupRanking groupName="Gruppe A" teams={groupATeams} />
-      </>
-    </div>
+    <>
+      <Typography variant="h4">Group Stage</Typography>
+      <div className="flex flex-col items-center justify-center">
+        <Card className="w-1/2 p-2">
+          <div className="">
+            <GroupRanking groupName="Gruppe A" teams={groupATeams} />
+          </div>
+          <DefaultButton text={buttonText} onClick={handleShowDetails}></DefaultButton>
+          {matchdayvisible &&
+            matchdaysGroupA.map((matchday, index) => (
+              <div key={index} className="">
+                <GroupMatchday key={index} {...matchday} />
+              </div>
+            ))}
+        </Card>
+      </div>
+    </>
   );
 };
 
