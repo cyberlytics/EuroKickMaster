@@ -1,5 +1,5 @@
 import React from 'react'
-import LeaderboardTable from '../components/LeaderBoard'
+import LeaderboardTable from './LeaderBoard'
 
 const Leaderboard = () => {
   return (
