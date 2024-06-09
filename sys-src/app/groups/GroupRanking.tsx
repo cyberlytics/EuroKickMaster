@@ -24,11 +24,11 @@ interface GroupProps {
 
 const Group = ({ groupName, teams }: GroupProps) => {
   return (
-    <Box>
-      <Typography variant="h4" component="h2" gutterBottom>
+    <Box component={Paper} px={2} pt={2}>
+      <Typography variant="h4" gutterBottom>
         {groupName}
       </Typography>
-      <TableContainer component={Paper}>
+      <TableContainer >
         <Table>
           <TableHead>
             <TableRow>
