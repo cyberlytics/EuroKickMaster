@@ -44,15 +44,15 @@ export const TippTable = pgTable(
       .defaultNow(),
     updatedAt: timestamp("updatedAt"),
   },
-  (users) => {
+  (tipps) => {
     return {
-      uniqueIdx: uniqueIndex('unique_idx').on(users.userId),
+      uniqueIdx: uniqueIndex('unique_idx').on(tipps.userId),
     };
   },
 );
 
 export const allPlayersQuery = await db.select().from(PlayerTable);
 
-async function getTippsByUserId(id: number) {
-  const selectTippsQuery = await db.select().from(PlayerTable).where(eq(TippTable.userId, id));
+ export async function getTippsByUserId(id: number) {
+   return await db.select().from(PlayerTable).where(eq(TippTable.userId, id));
 }
