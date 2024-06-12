@@ -9,6 +9,7 @@ import './styles/globals.css';
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Link from 'next/link';
+import {dark} from "@clerk/themes";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -25,7 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className} style={{ margin: 0, padding: 0, position: 'relative' }}>
-        <ClerkProvider>
+        <ClerkProvider appearance={{ baseTheme: dark }}>
           <nav style={{ position: 'fixed', top: 0, left: 0, width: '100%', backgroundColor: '#333', padding: '1em 0', textAlign: 'center' }}>
             <ul style={{ listStyle: 'none', display: 'flex', justifyContent: 'center', gap: '1em', margin: 0, padding: 0 }}>
               <li>
