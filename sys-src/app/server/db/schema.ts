@@ -3,6 +3,7 @@ import { sql } from "@vercel/postgres";
 import {
   integer,
   pgTable,
+  primaryKey,
   serial,
   text,
   timestamp,
@@ -27,7 +28,7 @@ export const PlayerTable = pgTable(
   },
   (users) => {
     return {
-      uniqueIdx: uniqueIndex('unique_idx').on(users.email),
+      uniqueEmailIdx: uniqueIndex('unique_idx').on(users.email),
     };
   },
 );
@@ -35,24 +36,27 @@ export const PlayerTable = pgTable(
 export const TippTable = pgTable(
   'Tipps',
   {
-    userId: serial("userId").primaryKey(),
-    TeamOne: text("teameOne").notNull(),
-    TeamTwo: text("teamTwo").notNull(),
-    Tipp: text("tipp").notNull(),
+    userId: integer("userId").notNull(),
+    teamOne: text("teamOne").notNull(),
+    teamTwo: text("teamTwo").notNull(),
+    tipp: text("tipp").notNull(),
 
-    createdAt: timestamp("created_at")
-      .defaultNow(),
+    createdAt: timestamp("created_at").defaultNow(),
     updatedAt: timestamp("updatedAt"),
   },
   (tipps) => {
     return {
-      uniqueIdx: uniqueIndex('unique_idx').on(tipps.userId),
+      compositePrimaryKey: uniqueIndex('composite_pk').on(tipps.userId, tipps.teamOne, tipps.teamTwo),
     };
   },
 );
 
-export const allPlayersQuery = await db.select().from(PlayerTable);
+export async function getAllPlayers() {
+  const result = await db.select().from(PlayerTable);
+  return result;
+}
 
  export async function getTippsByUserId(id: number) {
-   return await db.select().from(PlayerTable).where(eq(TippTable.userId, id));
+   const result = await db.select().from(TippTable).where(eq(TippTable.userId, id));
+   return result;
 }
