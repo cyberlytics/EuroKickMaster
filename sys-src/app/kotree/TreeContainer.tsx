@@ -22,10 +22,10 @@ const KOTree = () => {
   }
 
   // check for match update from round of 16 - final
-  checkForUpdate(3);
   checkForUpdate(4);
   checkForUpdate(5);
   checkForUpdate(6);
+  checkForUpdate(7);
 
   const achtelfinals = matchData[3];
   const viertlfinals = matchData[4];
