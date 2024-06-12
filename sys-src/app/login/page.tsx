@@ -1,11 +1,13 @@
 import React from "react";
-import LoginButtonWrapper from "./LoginButtonWrapper";
+import styles from "./login.module.css";
+import { SignIn } from '@clerk/nextjs';
 
 const LoginPage = () => {
   return (
-    <div>
-      <h1>Login</h1>
-      <LoginButtonWrapper />
+    <div className={styles.loginPage}>
+      <div className={styles.centered}>
+        <SignIn routing="hash" />
+      </div>
     </div>
   );
 };
