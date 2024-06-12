@@ -1,6 +1,14 @@
+import {
+  ClerkProvider,
+  SignInButton,
+  SignedIn,
+  SignedOut,
+  UserButton
+} from '@clerk/nextjs';
+import './styles/globals.css';
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "./styles/globals.css";
+import Link from 'next/link';
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -16,7 +24,34 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className} style={{ margin: 0, padding: 0, position: 'relative' }}>
+        <ClerkProvider>
+          <nav style={{ position: 'fixed', top: 0, left: 0, width: '100%', backgroundColor: '#333', padding: '1em 0', textAlign: 'center' }}>
+            <ul style={{ listStyle: 'none', display: 'flex', justifyContent: 'center', gap: '1em', margin: 0, padding: 0 }}>
+              <li>
+                <Link href="/kotree">Turnierbaum</Link>
+              </li>
+              <li>
+                <Link href="/groups">Gruppenphase</Link>
+              </li>
+              <li>
+                <Link href="/leaderboard">Rangliste</Link>
+              </li>
+            </ul>
+          </nav>
+          <header style={{ position: 'fixed', top: 0, right: 0, padding: '1em' }}>
+            <SignedOut>
+              <SignInButton />
+            </SignedOut>
+            <SignedIn>
+              <UserButton />
+            </SignedIn>
+          </header>
+          <main style={{ paddingTop: '5em' }}>
+            {children}
+          </main>
+        </ClerkProvider>
+      </body>
     </html>
   );
 }
