@@ -10,6 +10,7 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
 import { eq } from "drizzle-orm";
+import { Player } from './Player';
 
 
 export const db = drizzle(sql);
@@ -51,8 +52,9 @@ export const TippTable = pgTable(
   },
 );
 
-export async function getAllPlayers() {
+export async function getAllPlayers(): Promise<Player[]> {
   const result = await db.select().from(PlayerTable);
+  console.log(result)
   return result;
 }
 
