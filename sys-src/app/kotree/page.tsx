@@ -1,5 +1,7 @@
+"use client";
 import React from 'react'
 import TreeContainer from './TreeContainer'
+import { TippDataProvider } from '../context/TippDataContext'
 
 const TournamentTree = () => {
   return (
