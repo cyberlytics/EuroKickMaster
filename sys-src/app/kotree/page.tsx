@@ -1,11 +1,13 @@
-import React from 'react';
-import TreeContainer from './TreeContainer';
+import React from 'react'
+import TreeContainer from './TreeContainer'
 
 const TournamentTree = () => {
   return (
     <div>
       <div>Tournament Tree</div>
-        <TreeContainer />
+      <TippDataProvider>
+          <TreeContainer />
+      </TippDataProvider>
     </div>
   )
 }
