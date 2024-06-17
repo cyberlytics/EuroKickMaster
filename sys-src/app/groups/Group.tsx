@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import GroupRanking from "./GroupRanking";
 import DefaultButton from "../components/DefaultButton";
 import GroupMatchday from "./GroupMatchday";
+import { TippDataProvider } from "../context/TippDataContext";
 
 interface Props {
   groupName: string;
@@ -21,14 +22,18 @@ interface Props {
           team2: string;
           date: string;
           time: string;
-          score: string;
+          score?: {
+            team1: number;
+            team2: number;
+          };
         }
       | {
           team1: string;
           team2: string;
           date: string;
           time: string;
-          score?: undefined;
+          scoreTeam1?: number;
+          scoreTeam2?: number;
         }
     )[];
   }[];
@@ -37,18 +42,18 @@ interface Props {
 const Group = ({ groupName, groupTeams, matchdaysGroup }: Props) => {
   const handleShowDetails = () => {
     if (matchdayvisible) {
-      setButtonText("Show Details");
+      setButtonText("Mehr Anzeigen");
       setMatchdayVisibility(false);
     } else {
-      setButtonText("Show Less");
+      setButtonText("Weniger Anzeigen");
       setMatchdayVisibility(true);
     }
   };
   const [matchdayvisible, setMatchdayVisibility] = useState(false);
-  const [buttonText, setButtonText] = useState("Show Details");
+  const [buttonText, setButtonText] = useState("Mehr Anzeigen");
   return (
-    <>
-      <GroupRanking groupName={groupName} teams={groupTeams} />
+    <TippDataProvider>
+      <GroupRanking groupName={"Gruppe " + groupName} teams={groupTeams} />
       <DefaultButton text={buttonText} onClick={handleShowDetails}></DefaultButton>
       {matchdayvisible &&
         matchdaysGroup.map((matchday, index) => (
@@ -56,7 +61,7 @@ const Group = ({ groupName, groupTeams, matchdaysGroup }: Props) => {
             <GroupMatchday key={index} {...matchday} />
           </div>
         ))}
-    </>
+      </TippDataProvider>
   );
 };
 

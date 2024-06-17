@@ -29,3 +29,11 @@ body {
     text-wrap: balance;
   }
 }
+
+.clerk-theme-dark {
+  --clerk-color-background: #121212;
+  --clerk-color-text: #ffffff;
+  --clerk-color-primary: #00ffee;
+  --clerk-color-secondary: #03dac6;
+  --clerk-color-danger: #cf6679;
+}

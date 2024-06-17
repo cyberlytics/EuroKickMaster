@@ -1,63 +1,158 @@
 "use client";
 import React, { useState } from "react";
-import { Grid, Typography, Box } from "@mui/material";
-import BetButton from "./BetButton";
+import { Grid, Typography, Box, TextField, Button } from "@mui/material";
 import { MatchProps } from "./GroupMatchday";
+import { Tipp } from "../server/db/interfaces";
+import { useUser } from "@clerk/clerk-react";
+import { insertOrUpdateTipp } from "../server/db/transactions";
+import { checkForTipp, useTippData } from "../context/TippDataContext";
 
 interface Props {
   matches: MatchProps[];
 }
 
 const MatchClient = ({ matches }: Props) => {
-  const [selectedBets, setSelectedBets] = useState<{ [key: number]: string }>({});
+  const {user}=useUser();
+  const tippData = useTippData();
 
-  const handleBet = (index: number, bet: string) => {
-    setSelectedBets({ ...selectedBets, [index]: bet });
+    const [homeScoreBets, setHomeScoreBets] = useState<{ [key: number]: number | undefined }>(() => {
+      const initialBets: { [key: number]: number | undefined } = {};
+      matches.forEach((match, index) => {
+        initialBets[index] = Number(checkForTipp(tippData, match.team1, match.team2)?.split(':')[0]?.trim()) || undefined;
+      });
+      return initialBets;
+    });
+  
+    const [awayScoreBets, setAwayScoreBets] = useState<{ [key: number]: number | undefined }>(() => {
+      const initialBets: { [key: number]: number | undefined } = {};
+      matches.forEach((match, index) => {
+        initialBets[index] = Number(checkForTipp(tippData, match.team1, match.team2)?.split(':')[1]?.trim()) || undefined;
+      });
+      return initialBets;
+    });
+  
+  const handleBetClick = (index: number): Promise<void> => {
+    return new Promise<void>((resolve, reject) => {
+      if (user) {
+        const tipp: Tipp = {
+          userId: user.id, 
+          teamOne: matches[index].team1,
+          teamTwo: matches[index].team2,
+          tipp: `${homeScoreBets[index]}:${awayScoreBets[index]}`,
+          createdAt: new Date(), 
+          updatedAt: new Date(), 
+        };
+        insertOrUpdateTipp(tipp)
+          .then(() => resolve())
+          .catch((error) => reject(error));
+      } else {
+        reject(new Error("User not authenticated"));
+      }
+    });
   };
 
+  const handleAwayScoreChange = (index: number, value: number) => {
+    setAwayScoreBets({ ...awayScoreBets, [index]: value });
+  };
+
+  const handleHomeScoreChange = (index: number, value: number) => {
+    setHomeScoreBets({ ...homeScoreBets, [index]: value });
+  };
+  const result = (match: MatchProps) => {
+    let score = "-";
+    if (match.scoreTeam1 === undefined) score = "- : -";
+    else {
+      score = match.scoreTeam1 + " : " + match.scoreTeam2;
+    }
+    return score;
+  };
   return (
     <>
       {matches.map((match, index) => (
         <Box
           key={index}
-          sx={{ marginTop: 2, borderTop: index !== 0 ? "1px solid #ccc" : "none", paddingTop: index !== 0 ? 2 : 0 }}>
+          sx={{ marginTop: 2, borderTop: index !== 0 ? "1px solid #ccc" : "none", paddingTop: index !== 0 ? 2 : 0 }}
+        >
           <Grid container alignItems="center" justifyContent="space-between">
             <Grid item xs={3} textAlign="center">
               <Typography variant="h6">{match.team1}</Typography>
             </Grid>
             <Grid item xs={1} textAlign="center">
-              <Typography variant="h6">{match.score || "- : -"}</Typography>
+              <Typography variant="h6">{result(match)}</Typography>
             </Grid>
             <Grid item xs={3} textAlign="center">
               <Typography variant="h6">{match.team2}</Typography>
             </Grid>
             <Grid item xs={2} textAlign="center">
-              <Typography variant="body2">{match.date}</Typography>
+              <Typography variant="body2">{match.date} {match.time}</Typography>
             </Grid>
-            <Grid container item xs={12} justifyContent="space-between" sx={{ marginTop: 1 }}>
-              <Grid item xs={3} textAlign="center">
-                <BetButton
-                  selected={selectedBets[index] === `Sieg ${match.team1}`}
-                  onClick={() => handleBet(index, `Sieg ${match.team1}`)}>
-                  S1
-                </BetButton>
+            <Grid container item xs={12} alignItems="center" justifyContent="center" sx={{ marginTop: 1 }}>
+              <Grid item xs={4}>
+              <TextField
+                  variant="outlined"
+                  size="small"
+                  type="number"
+                  defaultValue={checkForTipp(tippData, match.team1, match.team2)?.split(':')[0]?.trim() || ''}
+                  onChange={(e) => handleHomeScoreChange(index, Number(e.target.value))}
+                  inputProps={{ style: { textAlign: "center" }, min: 0 }}
+                  fullWidth
+                  sx={{
+                    height: "32px",
+                    "& .MuiOutlinedInput-root": {
+                      height: "100%",
+                      "& input": {
+                        padding: "8px",
+                        height: "16px",
+                        textAlign: "center",
+                      },
+                    },
+                    margin: "0px",
+                  }}
+                />
               </Grid>
-              <Grid item xs={1} textAlign="center">
-                <BetButton
-                  selected={selectedBets[index] === "Unentschieden"}
-                  onClick={() => handleBet(index, "Unentschieden")}>
-                  U
-                </BetButton>
+              <Grid item xs={1}></Grid>
+              <Grid item xs={4}>
+              <TextField
+                  variant="outlined"
+                  size="small"
+                  type="number"
+                  defaultValue={checkForTipp(tippData, match.team1, match.team2)?.split(':')[1]?.trim() || ''}
+                  onChange={(e) => handleAwayScoreChange(index, Number(e.target.value))}
+                  inputProps={{ style: { textAlign: "center" }, min: 0 }}
+                  fullWidth
+                  sx={{
+                    height: "32px",
+                    "& .MuiOutlinedInput-root": {
+                      height: "100%",
+                      "& input": {
+                        padding: "8px",
+                        height: "16px",
+                        textAlign: "center",
+                      },
+                    },
+                    margin: "0px",
+                  }}
+                />
               </Grid>
-              <Grid item xs={3} textAlign="center">
-                <BetButton
-                  selected={selectedBets[index] === `Sieg ${match.team2}`}
-                  onClick={() => handleBet(index, `Sieg ${match.team2}`)}>
-                  S2
-                </BetButton>
-              </Grid>
+              <Grid item xs={1}></Grid>
               <Grid item xs={2} textAlign="center">
-                <Typography variant="body2">{match.time}</Typography>
+                <Button
+                  variant="contained"
+                  color="primary"
+                  size="small"
+                  fullWidth
+                  onClick={() => handleBetClick(index)}
+                  sx={{
+                    height: "32px",
+                    minWidth: "unset",
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: "14px"
+                  }}
+                >
+                  Bet
+                </Button>
               </Grid>
             </Grid>
           </Grid>
@@ -66,5 +161,4 @@ const MatchClient = ({ matches }: Props) => {
     </>
   );
 };
-
 export default MatchClient;

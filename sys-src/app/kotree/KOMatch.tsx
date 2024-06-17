@@ -2,6 +2,10 @@
 
 import { Box, Button, Grid, TextField, Typography } from "@mui/material";
 import React, { useState } from "react";
+import { insertOrUpdateTipp } from "../server/db/transactions";
+import { useUser } from "@clerk/clerk-react";
+import { Tipp } from "../server/db/interfaces";
+import { checkForTipp, useTippData } from "../context/TippDataContext";
 
 interface KOMatchProps {
   homeTeam?: string;
@@ -9,7 +13,7 @@ interface KOMatchProps {
   actualScoreHome?: number;
   actualScoreAway?: number;
   date?: string;
-  isFinal?: boolean
+  isFinal?: boolean;
 }
 
 /**
@@ -18,14 +22,36 @@ interface KOMatchProps {
  * @returns JSX for KOMatch.
  */
 const KOMatch = (props: KOMatchProps) => {
-  const [homeScoreBet, setHomeScoreBet] = useState<number | undefined>();
-  const [awayScoreBet, setAwayScoreBet] = useState<number | undefined>();
+  const {user}=useUser();
+  const tippData=useTippData();
+  const [homeScoreBet, setHomeScoreBet] = useState<number | undefined>(
+    Number(checkForTipp(tippData, props.homeTeam, props.awayTeam)?.split(':')[0]?.trim()) || undefined
+  );
 
-  const handleBetClick = () => {
-    // TODO save to database if both boxes valid numbers
-    // TODO feedback after successfull bet
-    console.log("Bet " + homeScoreBet + " - " + awayScoreBet);
-  }
+  const [awayScoreBet, setAwayScoreBet] = useState<number | undefined>(
+    Number(checkForTipp(tippData, props.homeTeam, props.awayTeam)?.split(':')[1]?.trim()) || undefined
+  );
+
+  const handleBetClick = (): Promise<void> => {
+    return new Promise<void>((resolve, reject) => {
+      if (user) {
+        const tipp: Tipp = {
+          userId: user.id, 
+          teamOne: props.homeTeam ?? '',
+          teamTwo: props.awayTeam ?? '',
+          tipp: `${homeScoreBet}:${awayScoreBet}`,
+          createdAt: new Date(), 
+          updatedAt: new Date(), 
+        };
+        insertOrUpdateTipp(tipp)
+          .then(() => resolve())
+          .catch((error) => reject(error));
+      } else {
+        reject(new Error("User not authenticated"));
+      }
+    });
+  };
+
 
   return (
     <Box
@@ -60,7 +86,7 @@ const KOMatch = (props: KOMatchProps) => {
                 variant="outlined"
                 size="small"
                 type="number"
-                value={homeScoreBet ?? ""}
+                defaultValue={checkForTipp(tippData,props.homeTeam, props.awayTeam)?.split(':')[0]?.trim() || ''}
                 onChange={(e) => setHomeScoreBet(Number(e.target.value))}
                 inputProps={{ style: { textAlign: "center" }, min: 0 }}
                 fullWidth
@@ -83,7 +109,7 @@ const KOMatch = (props: KOMatchProps) => {
                 variant="outlined"
                 size="small"
                 type="number"
-                value={awayScoreBet ?? ""}
+                defaultValue={checkForTipp(tippData,props.homeTeam, props.awayTeam)?.split(':')[1]?.trim() || ''}
                 onChange={(e) => setAwayScoreBet(Number(e.target.value))}
                 inputProps={{ style: { textAlign: "center" }, min: 0 }}
                 fullWidth
@@ -122,7 +148,7 @@ const KOMatch = (props: KOMatchProps) => {
             color="primary"
             size="small"
             fullWidth
-            onClick={handleBetClick}
+            onClick={() => handleBetClick()}
             sx={{
                 height: "32px",
                 minWidth: "unset",
