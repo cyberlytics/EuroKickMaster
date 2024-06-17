@@ -7,7 +7,8 @@ export interface MatchProps {
   team2: string;
   date: string;
   time: string;
-  score?: string; // Optionales Feld für das Ergebnis
+  scoreTeam1?: number;
+  scoreTeam2?: number;
 }
 
 interface MatchdayProps {

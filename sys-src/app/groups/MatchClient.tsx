@@ -58,7 +58,14 @@ const MatchClient = ({ matches }: Props) => {
   const handleHomeScoreChange = (index: number, value: number) => {
     setHomeScoreBets({ ...homeScoreBets, [index]: value });
   };
-
+  const result = (match: MatchProps) => {
+    let score = "-";
+    if (match.scoreTeam1 === undefined) score = "- : -";
+    else {
+      score = match.scoreTeam1 + " : " + match.scoreTeam2;
+    }
+    return score;
+  };
   return (
     <>
       {matches.map((match, index) => (
@@ -71,7 +78,7 @@ const MatchClient = ({ matches }: Props) => {
               <Typography variant="h6">{match.team1}</Typography>
             </Grid>
             <Grid item xs={1} textAlign="center">
-              <Typography variant="h6">{match.score || "- : -"}</Typography>
+              <Typography variant="h6">{result(match)}</Typography>
             </Grid>
             <Grid item xs={3} textAlign="center">
               <Typography variant="h6">{match.team2}</Typography>
