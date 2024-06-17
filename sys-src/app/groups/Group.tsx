@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import GroupRanking from "./GroupRanking";
 import DefaultButton from "../components/DefaultButton";
 import GroupMatchday from "./GroupMatchday";
+import { TippDataProvider } from "../context/TippDataContext";
 
 interface Props {
   groupName: string;
@@ -51,7 +52,7 @@ const Group = ({ groupName, groupTeams, matchdaysGroup }: Props) => {
   const [matchdayvisible, setMatchdayVisibility] = useState(false);
   const [buttonText, setButtonText] = useState("Mehr Anzeigen");
   return (
-    <>
+    <TippDataProvider>
       <GroupRanking groupName={"Gruppe " + groupName} teams={groupTeams} />
       <DefaultButton text={buttonText} onClick={handleShowDetails}></DefaultButton>
       {matchdayvisible &&
@@ -60,7 +61,7 @@ const Group = ({ groupName, groupTeams, matchdaysGroup }: Props) => {
             <GroupMatchday key={index} {...matchday} />
           </div>
         ))}
-    </>
+      </TippDataProvider>
   );
 };
 

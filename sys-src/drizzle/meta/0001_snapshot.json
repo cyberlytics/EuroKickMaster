@@ -1,6 +1,6 @@
 {
-  "id": "644492f8-4f05-47a3-9866-924c4fbe8df1",
-  "prevId": "13b6b1cf-f96f-4aa1-bc03-87832a41d849",
+  "id": "f6de2353-e720-4057-b6b6-959b10c3ea93",
+  "prevId": "d5b49775-1af3-4e10-a204-e8b4b353064a",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -10,7 +10,7 @@
       "columns": {
         "userId": {
           "name": "userId",
-          "type": "serial",
+          "type": "text",
           "primaryKey": true,
           "notNull": true
         },
@@ -71,9 +71,15 @@
       "name": "Tipps",
       "schema": "",
       "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
         "userId": {
           "name": "userId",
-          "type": "integer",
+          "type": "text",
           "primaryKey": false,
           "notNull": true
         },
@@ -102,8 +108,8 @@
           "notNull": false,
           "default": "now()"
         },
-        "updatedAt": {
-          "name": "updatedAt",
+        "updated_at": {
+          "name": "updated_at",
           "type": "timestamp",
           "primaryKey": false,
           "notNull": false

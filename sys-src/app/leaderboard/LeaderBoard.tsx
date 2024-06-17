@@ -1,3 +1,4 @@
+"use client";
 import * as React from 'react';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -6,22 +7,34 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import { getAllPlayers } from '../server/db/schema';
-import { Player } from '../server/db/Player';
-
-
-function sortPlayers(players: Player[]): Player[] {
-  if(!players){
-    return [];
-  }
-  else {
-    return players.sort((player1, player2) => player2.points - player1.points)
-  }
-}
-
-const sortedRows = sortPlayers(await getAllPlayers())
+import { Player } from '../server/db/interfaces';
+import { getAllPlayers } from '../server/db/transactions';
+import { CircularProgress } from '@mui/material';
 
 export default function LeaderboardTable() {
+
+  const [loading, setLoading] = React.useState(true); 
+  const [sortedRows, setSortedRows] = React.useState<Player[]>([]);
+
+  React.useEffect(() => {
+    const fetchAndSortPlayers = async () => {
+      const players = await getAllPlayers();
+      const sortedPlayers = getSortedPlayers(players);
+      setSortedRows(sortedPlayers);
+      setLoading(false); 
+    };
+
+    fetchAndSortPlayers();
+  }, []);
+
+  const getSortedPlayers = (players: Player[]): Player[] => {
+    if (!players) {
+      return [];
+    } else {
+      return players.sort((player1, player2) => player2.points - player1.points);
+    }
+  };
+
   return (
     <TableContainer style={{maxWidth: "fit-content"}} component={Paper}>
       <Table sx={{ maxWidth: "fit-content"}} >
@@ -33,7 +46,13 @@ export default function LeaderboardTable() {
           </TableRow>
         </TableHead>
         <TableBody>
-        {sortedRows.length === 0 ? (
+        {loading ? (
+            <TableRow>
+              <TableCell colSpan={3} align="center">
+                <CircularProgress />
+              </TableCell>
+            </TableRow>
+          ) : sortedRows.length === 0 ? (
             <TableRow>
               <TableCell colSpan={3} align="center">No data available</TableCell>
             </TableRow>
