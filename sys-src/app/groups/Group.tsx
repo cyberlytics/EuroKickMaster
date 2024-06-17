@@ -21,14 +21,18 @@ interface Props {
           team2: string;
           date: string;
           time: string;
-          score: string;
+          score?: {
+            team1: number;
+            team2: number;
+          };
         }
       | {
           team1: string;
           team2: string;
           date: string;
           time: string;
-          score?: undefined;
+          scoreTeam1?: number;
+          scoreTeam2?: number;
         }
     )[];
   }[];
@@ -48,7 +52,7 @@ const Group = ({ groupName, groupTeams, matchdaysGroup }: Props) => {
   const [buttonText, setButtonText] = useState("Show Details");
   return (
     <>
-      <GroupRanking groupName={groupName} teams={groupTeams} />
+      <GroupRanking groupName={"Gruppe " + groupName} teams={groupTeams} />
       <DefaultButton text={buttonText} onClick={handleShowDetails}></DefaultButton>
       {matchdayvisible &&
         matchdaysGroup.map((matchday, index) => (
