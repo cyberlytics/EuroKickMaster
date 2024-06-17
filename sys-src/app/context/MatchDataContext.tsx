@@ -74,7 +74,6 @@ export const MatchDataProvider = ({ children }: { children: ReactNode }) => {
               console.log("Invalid match data");
           }
         });
-
         setMatchData(sortedData);
       })
       .catch((error) => console.error("Error fetching match data:", error));

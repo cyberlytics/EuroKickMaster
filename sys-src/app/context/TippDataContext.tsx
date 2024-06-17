@@ -1,6 +1,7 @@
-import React, { createContext, useEffect, useState, useContext } from "react";
+import React, { createContext, useEffect, useContext, useState } from "react";
 import { getTippsByUserId } from "../server/db/transactions";
 import { useUser } from "@clerk/clerk-react";
+
 
 const TippDataContext = createContext<any>(null);
 
@@ -27,13 +28,13 @@ export const TippDataProvider = ({ children }: any) => {
 
 export const useTippData = () => useContext(TippDataContext);
 
-export const checkForTipp = (tippData: any, teamOne: string | undefined, teamTwo: string | undefined) => {
-  if (!Array.isArray(tippData) || !teamOne || !teamTwo) {
+export const checkForTipp = (tippData: any, matchID: number | undefined) => {
+  if (!Array.isArray(tippData) || !matchID ) {
     return '';
   }
   for (let i = 0; i < tippData.length; i++) {
     const tipp = tippData[i];
-    if (tipp.teamOne === teamOne && tipp.teamTwo === teamTwo) {
+    if (tipp.matchID === matchID) {
       return tipp.tipp;
     }
   }

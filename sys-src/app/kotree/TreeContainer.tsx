@@ -130,8 +130,9 @@ const KOTree = () => {
                 }}
               >
                 <KOMatch
-                  homeTeam={achtelfinals[0].team1.teamName}
-                  awayTeam={achtelfinals[0].team2.teamName}
+                  matchID={match.matchID}
+                  homeTeam={match.team1.teamName}
+                  awayTeam={match.team2.teamName}
                   actualScoreHome={
                     achtelfinals[0].matchIsFinished
                       ? achtelfinals[0].matchResults[0].pointsTeam1
@@ -162,8 +163,9 @@ const KOTree = () => {
               }}
             >
               <KOMatch
-                homeTeam={viertlfinals[3].team1.teamName}
-                awayTeam={viertlfinals[3].team2.teamName}
+                matchID={viertlfinals[0].matchID}
+                homeTeam={viertlfinals[0].team1.teamName}
+                awayTeam={viertlfinals[0].team2.teamName}
                 actualScoreHome={
                   viertlfinals[3].matchIsFinished
                     ? viertlfinals[3].matchResults[0].pointsTeam1
@@ -187,8 +189,9 @@ const KOTree = () => {
               }}
             >
               <KOMatch
-                homeTeam={viertlfinals[2].team1.teamName}
-                awayTeam={viertlfinals[2].team2.teamName}
+                matchID={viertlfinals[1].matchID}
+                homeTeam={viertlfinals[1].team1.teamName}
+                awayTeam={viertlfinals[1].team2.teamName}
                 actualScoreHome={
                   viertlfinals[2].matchIsFinished
                     ? viertlfinals[2].matchResults[0].pointsTeam1
@@ -216,6 +219,7 @@ const KOTree = () => {
               }}
             >
               <KOMatch
+                matchID={match.matchID}
                 homeTeam={match.team1.teamName}
                 awayTeam={match.team2.teamName}
                 actualScoreHome={
@@ -239,6 +243,7 @@ const KOTree = () => {
             sx={{ display: "inline-block", minWidth: "200px", marginRight: 2 }}
           >
             <KOMatch
+             matchID={finale[0].matchID}
               homeTeam={finale[0].team1.teamName}
               awayTeam={finale[0].team2.teamName}
               actualScoreHome={
@@ -268,6 +273,7 @@ const KOTree = () => {
               }}
             >
               <KOMatch
+                matchID={match.matchID}
                 homeTeam={match.team1.teamName}
                 awayTeam={match.team2.teamName}
                 actualScoreHome={
@@ -300,8 +306,9 @@ const KOTree = () => {
               }}
             >
               <KOMatch
-                homeTeam={viertlfinals[1].team1.teamName}
-                awayTeam={viertlfinals[1].team2.teamName}
+                matchID={viertlfinals[2].matchID}
+                homeTeam={viertlfinals[2].team1.teamName}
+                awayTeam={viertlfinals[2].team2.teamName}
                 actualScoreHome={
                   viertlfinals[1].matchIsFinished
                     ? viertlfinals[1].matchResults[0].pointsTeam1
@@ -325,8 +332,9 @@ const KOTree = () => {
               }}
             >
               <KOMatch
-                homeTeam={viertlfinals[0].team1.teamName}
-                awayTeam={viertlfinals[0].team2.teamName}
+                matchID={viertlfinals[3].matchID}
+                homeTeam={viertlfinals[3].team1.teamName}
+                awayTeam={viertlfinals[3].team2.teamName}
                 actualScoreHome={
                   viertlfinals[0].matchIsFinished
                     ? viertlfinals[0].matchResults[0].pointsTeam1
@@ -430,8 +438,9 @@ const KOTree = () => {
                 }}
               >
                 <KOMatch
-                  homeTeam={achtelfinals[1].team1.teamName}
-                  awayTeam={achtelfinals[1].team2.teamName}
+                  matchID={match.matchID}
+                  homeTeam={match.team1.teamName}
+                  awayTeam={match.team2.teamName}
                   actualScoreHome={
                     achtelfinals[1].matchIsFinished
                       ? achtelfinals[1].matchResults[0].pointsTeam1

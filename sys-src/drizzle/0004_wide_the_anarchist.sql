@@ -1,0 +1,1 @@
+ALTER TABLE "Tipps" ADD COLUMN "wasAdded" boolean NOT NULL;

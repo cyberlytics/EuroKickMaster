@@ -1,0 +1,1 @@
+ALTER TABLE "Tipps" ALTER COLUMN "matchID" SET DATA TYPE integer;
