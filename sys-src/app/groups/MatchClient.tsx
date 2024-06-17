@@ -6,6 +6,7 @@ import { Tipp } from "../server/db/interfaces";
 import { useUser } from "@clerk/clerk-react";
 import { insertOrUpdateTipp } from "../server/db/transactions";
 import { checkForTipp, useTippData } from "../context/TippDataContext";
+import BetButton from "../components/BetButton";
 
 interface Props {
   matches: MatchProps[];
@@ -18,7 +19,7 @@ const MatchClient = ({ matches }: Props) => {
     const [homeScoreBets, setHomeScoreBets] = useState<{ [key: number]: number | undefined }>(() => {
       const initialBets: { [key: number]: number | undefined } = {};
       matches.forEach((match, index) => {
-        initialBets[index] = Number(checkForTipp(tippData, match.team1, match.team2)?.split(':')[0]?.trim()) || undefined;
+        initialBets[index] = Number(checkForTipp(tippData, match.matchID)?.split(':')[0]?.trim()) || undefined;
       });
       return initialBets;
     });
@@ -26,18 +27,17 @@ const MatchClient = ({ matches }: Props) => {
     const [awayScoreBets, setAwayScoreBets] = useState<{ [key: number]: number | undefined }>(() => {
       const initialBets: { [key: number]: number | undefined } = {};
       matches.forEach((match, index) => {
-        initialBets[index] = Number(checkForTipp(tippData, match.team1, match.team2)?.split(':')[1]?.trim()) || undefined;
+        initialBets[index] = Number(checkForTipp(tippData, match.matchID)?.split(':')[1]?.trim()) || undefined;
       });
       return initialBets;
     });
-  
+
   const handleBetClick = (index: number): Promise<void> => {
     return new Promise<void>((resolve, reject) => {
       if (user) {
         const tipp: Tipp = {
           userId: user.id, 
-          teamOne: matches[index].team1,
-          teamTwo: matches[index].team2,
+          matchID: matches[index].matchID,
           tipp: `${homeScoreBets[index]}:${awayScoreBets[index]}`,
           createdAt: new Date(), 
           updatedAt: new Date(), 
@@ -92,7 +92,7 @@ const MatchClient = ({ matches }: Props) => {
                   variant="outlined"
                   size="small"
                   type="number"
-                  defaultValue={checkForTipp(tippData, match.team1, match.team2)?.split(':')[0]?.trim() || ''}
+                  defaultValue={checkForTipp(tippData, match.matchID)?.split(':')[0]?.trim() || ''}
                   onChange={(e) => handleHomeScoreChange(index, Number(e.target.value))}
                   inputProps={{ style: { textAlign: "center" }, min: 0 }}
                   fullWidth
@@ -116,7 +116,7 @@ const MatchClient = ({ matches }: Props) => {
                   variant="outlined"
                   size="small"
                   type="number"
-                  defaultValue={checkForTipp(tippData, match.team1, match.team2)?.split(':')[1]?.trim() || ''}
+                  defaultValue={checkForTipp(tippData, match.matchID)?.split(':')[1]?.trim() || ''}
                   onChange={(e) => handleAwayScoreChange(index, Number(e.target.value))}
                   inputProps={{ style: { textAlign: "center" }, min: 0 }}
                   fullWidth
@@ -136,23 +136,7 @@ const MatchClient = ({ matches }: Props) => {
               </Grid>
               <Grid item xs={1}></Grid>
               <Grid item xs={2} textAlign="center">
-                <Button
-                  variant="contained"
-                  color="primary"
-                  size="small"
-                  fullWidth
-                  onClick={() => handleBetClick(index)}
-                  sx={{
-                    height: "32px",
-                    minWidth: "unset",
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: "14px"
-                  }}
-                >
-                  Bet
-                </Button>
+              <BetButton index={index} handleBetClick={handleBetClick} />
               </Grid>
             </Grid>
           </Grid>

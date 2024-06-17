@@ -68,6 +68,7 @@ interface GroupMapping {
 }
 
 type TransformedMatch = {
+  matchID: number;
   team1: string;
   team2: string;
   date: string;
@@ -174,7 +175,7 @@ const TestData = () => {
     const groupedData: { [key: number]: TransformedData } = {};
 
     data.forEach((match) => {
-      const { matchday, matchDateTime, team1, team2, matchResults } = match;
+      const { matchID,matchday, matchDateTime, team1, team2, matchResults } = match;
 
       const date = new Date(matchDateTime).toLocaleDateString("de-DE", {
         day: "2-digit",
@@ -188,6 +189,7 @@ const TestData = () => {
       });
 
       const transformedMatch: TransformedMatch = {
+        matchID: matchID,
         team1: team1.teamName,
         team2: team2.teamName,
         date,
@@ -213,7 +215,6 @@ const TestData = () => {
 
       groupedData[matchday].matches.push(transformedMatch);
     });
-
     return Object.values(groupedData).sort((a, b) => a.matchday - b.matchday);
   };
 

@@ -37,8 +37,7 @@ export const TippTable = pgTable(
   {
     id: serial('id').primaryKey(),
     userId: text("userId").notNull(),
-    teamOne: text("teamOne").notNull(),
-    teamTwo: text("teamTwo").notNull(),
+    matchID: integer("matchID").notNull(),
     tipp: text("tipp").notNull(),
 
     createdAt: timestamp("created_at").defaultNow(),
@@ -46,7 +45,7 @@ export const TippTable = pgTable(
   },
   (tipps) => {
     return {
-      compositePrimaryKey: uniqueIndex('composite_pk').on(tipps.userId, tipps.teamOne, tipps.teamTwo),
+      compositePrimaryKey: uniqueIndex('composite_pk').on(tipps.userId, tipps.matchID),
     };
   },
 );

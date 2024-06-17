@@ -18,6 +18,7 @@ interface Props {
     group: string;
     matches: (
       | {
+          matchID: number;
           team1: string;
           team2: string;
           date: string;
@@ -27,7 +28,7 @@ interface Props {
             team2: number;
           };
         }
-      | {
+      | { matchID: number;
           team1: string;
           team2: string;
           date: string;

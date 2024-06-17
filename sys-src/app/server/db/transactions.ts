@@ -26,14 +26,12 @@ export async function insertOrUpdateTipp(tipp: Tipp): Promise<void> {
     const existingTipp = await db.select().from(TippTable)
       .where(and(
         eq(TippTable.userId, tipp.userId),
-        eq(TippTable.teamOne, tipp.teamOne),
-        eq(TippTable.teamTwo, tipp.teamTwo))
+        eq(TippTable.matchID, tipp.matchID))
       );
   if (existingTipp.length > 0) {
     await db.update(TippTable).set({tipp:tipp.tipp, updatedAt: new Date()}).where(and(
         eq(TippTable.userId, tipp.userId),
-        eq(TippTable.teamOne, tipp.teamOne),
-        eq(TippTable.teamTwo, tipp.teamTwo))
+        eq(TippTable.matchID, tipp.matchID))
       );
   } else {
     await db.insert(TippTable).values(tipp);

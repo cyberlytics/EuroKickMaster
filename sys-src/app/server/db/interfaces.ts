@@ -9,8 +9,7 @@
 
   export interface Tipp {
     userId: string;
-    teamOne: string;
-    teamTwo: string;
+    matchID: number;
     tipp: string;
     createdAt: Date | null;
     updatedAt: Date | null;

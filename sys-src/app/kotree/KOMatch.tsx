@@ -6,8 +6,10 @@ import { insertOrUpdateTipp } from "../server/db/transactions";
 import { useUser } from "@clerk/clerk-react";
 import { Tipp } from "../server/db/interfaces";
 import { checkForTipp, useTippData } from "../context/TippDataContext";
+import BetButton from "../components/BetButton";
 
 interface KOMatchProps {
+  matchID: number;
   homeTeam?: string;
   awayTeam?: string;
   actualScoreHome?: number;
@@ -25,11 +27,11 @@ const KOMatch = (props: KOMatchProps) => {
   const {user}=useUser();
   const tippData=useTippData();
   const [homeScoreBet, setHomeScoreBet] = useState<number | undefined>(
-    Number(checkForTipp(tippData, props.homeTeam, props.awayTeam)?.split(':')[0]?.trim()) || undefined
+    Number(checkForTipp(tippData, props.matchID)?.split(':')[0]?.trim()) || undefined
   );
 
   const [awayScoreBet, setAwayScoreBet] = useState<number | undefined>(
-    Number(checkForTipp(tippData, props.homeTeam, props.awayTeam)?.split(':')[1]?.trim()) || undefined
+    Number(checkForTipp(tippData, props.matchID)?.split(':')[1]?.trim()) || undefined
   );
 
   const handleBetClick = (): Promise<void> => {
@@ -37,8 +39,7 @@ const KOMatch = (props: KOMatchProps) => {
       if (user) {
         const tipp: Tipp = {
           userId: user.id, 
-          teamOne: props.homeTeam ?? '',
-          teamTwo: props.awayTeam ?? '',
+          matchID: props.matchID,
           tipp: `${homeScoreBet}:${awayScoreBet}`,
           createdAt: new Date(), 
           updatedAt: new Date(), 
@@ -86,7 +87,7 @@ const KOMatch = (props: KOMatchProps) => {
                 variant="outlined"
                 size="small"
                 type="number"
-                defaultValue={checkForTipp(tippData,props.homeTeam, props.awayTeam)?.split(':')[0]?.trim() || ''}
+                defaultValue={checkForTipp(tippData,props.matchID)?.split(':')[0]?.trim() || ''}
                 onChange={(e) => setHomeScoreBet(Number(e.target.value))}
                 inputProps={{ style: { textAlign: "center" }, min: 0 }}
                 fullWidth
@@ -109,7 +110,7 @@ const KOMatch = (props: KOMatchProps) => {
                 variant="outlined"
                 size="small"
                 type="number"
-                defaultValue={checkForTipp(tippData,props.homeTeam, props.awayTeam)?.split(':')[1]?.trim() || ''}
+                defaultValue={checkForTipp(tippData,props.matchID)?.split(':')[1]?.trim() || ''}
                 onChange={(e) => setAwayScoreBet(Number(e.target.value))}
                 inputProps={{ style: { textAlign: "center" }, min: 0 }}
                 fullWidth
@@ -143,25 +144,7 @@ const KOMatch = (props: KOMatchProps) => {
           <Typography variant="body1" textAlign="center" sx={{ fontSize: props.isFinal ? "16px" : "14px" }}>
             {props.date ? props.date : "-"}
           </Typography>
-          <Button
-            variant="contained"
-            color="primary"
-            size="small"
-            fullWidth
-            onClick={() => handleBetClick()}
-            sx={{
-                height: "32px",
-                minWidth: "unset",
-                padding: "0 8px",
-                marginTop: "16px",
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: "14px"
-              }}
-          >
-            Bet
-          </Button>
+          <BetButton handleBetClick={handleBetClick} />
         </Grid>
       </Grid>
     </Box>
