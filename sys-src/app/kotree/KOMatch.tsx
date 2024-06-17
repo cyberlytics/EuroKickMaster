@@ -9,7 +9,7 @@ interface KOMatchProps {
   actualScoreHome?: number;
   actualScoreAway?: number;
   date?: string;
-  isFinal?: boolean
+  isFinal?: boolean;
 }
 
 /**

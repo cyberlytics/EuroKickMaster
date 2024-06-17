@@ -1,5 +1,5 @@
-import React from 'react'
-import TreeContainer from './TreeContainer'
+import React from 'react';
+import TreeContainer from './TreeContainer';
 
 const TournamentTree = () => {
   return (
