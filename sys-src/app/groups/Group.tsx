@@ -41,15 +41,15 @@ interface Props {
 const Group = ({ groupName, groupTeams, matchdaysGroup }: Props) => {
   const handleShowDetails = () => {
     if (matchdayvisible) {
-      setButtonText("Show Details");
+      setButtonText("Mehr Anzeigen");
       setMatchdayVisibility(false);
     } else {
-      setButtonText("Show Less");
+      setButtonText("Weniger Anzeigen");
       setMatchdayVisibility(true);
     }
   };
   const [matchdayvisible, setMatchdayVisibility] = useState(false);
-  const [buttonText, setButtonText] = useState("Show Details");
+  const [buttonText, setButtonText] = useState("Mehr Anzeigen");
   return (
     <>
       <GroupRanking groupName={"Gruppe " + groupName} teams={groupTeams} />
