@@ -37,3 +37,12 @@ export async function insertOrUpdateTipp(tipp: Tipp): Promise<void> {
     await db.insert(TippTable).values(tipp);
   }
 }
+
+export async function updatePlayerPoints(playerId: string, newPoints: number): Promise<void> {
+  try {
+    await db.update(PlayerTable).set({ points: newPoints }).where(eq(PlayerTable.userId, playerId));
+  } catch (error) {
+    console.error("Error updating player points:", error);
+    throw error;
+  }
+}

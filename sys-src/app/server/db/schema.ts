@@ -8,6 +8,7 @@ import {
   text,
   timestamp,
   uniqueIndex,
+  boolean,
 } from 'drizzle-orm/pg-core';
 
 
@@ -39,7 +40,7 @@ export const TippTable = pgTable(
     userId: text("userId").notNull(),
     matchID: integer("matchID").notNull(),
     tipp: text("tipp").notNull(),
-
+    wasAdded: boolean("wasAdded").notNull(),
     createdAt: timestamp("created_at").defaultNow(),
     updatedAt: timestamp("updated_at"),
   },

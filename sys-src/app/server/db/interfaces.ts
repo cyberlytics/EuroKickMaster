@@ -11,6 +11,7 @@
     userId: string;
     matchID: number;
     tipp: string;
+    wasAdded: boolean;
     createdAt: Date | null;
     updatedAt: Date | null;
   }
