@@ -74,11 +74,11 @@ type TransformedMatch = {
   time: string;
   scoreTeam1?: number;
   scoreTeam2?: number;
+  matchId: number;
 };
 
 type TransformedData = {
   matchday: number;
-  group: string;
   matches: TransformedMatch[];
 };
 interface TeamStats {
@@ -192,6 +192,7 @@ const TestData = () => {
         team2: team2.teamName,
         date,
         time,
+        matchId: match.matchID,
       };
 
       // Adding score if the match has ended and results are available
@@ -206,12 +207,12 @@ const TestData = () => {
       if (!groupedData[matchday]) {
         groupedData[matchday] = {
           matchday,
-          group: match.group.groupName,
           matches: [],
         };
       }
 
       groupedData[matchday].matches.push(transformedMatch);
+      console.log(groupedData);
     });
 
     return Object.values(groupedData).sort((a, b) => a.matchday - b.matchday);
