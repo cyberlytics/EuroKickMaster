@@ -15,7 +15,6 @@ interface Props {
   }[];
   matchdaysGroup: {
     matchday: number;
-    group: string;
     matches: (
       | {
           team1: string;
@@ -61,7 +60,7 @@ const Group = ({ groupName, groupTeams, matchdaysGroup }: Props) => {
             <GroupMatchday key={index} {...matchday} />
           </div>
         ))}
-      </TippDataProvider>
+    </TippDataProvider>
   );
 };
 

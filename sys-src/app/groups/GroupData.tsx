@@ -79,7 +79,6 @@ type TransformedMatch = {
 
 type TransformedData = {
   matchday: number;
-  group: string;
   matches: TransformedMatch[];
 };
 interface TeamStats {
@@ -208,7 +207,6 @@ const TestData = () => {
       if (!groupedData[matchday]) {
         groupedData[matchday] = {
           matchday,
-          group: match.group.groupName,
           matches: [],
         };
       }

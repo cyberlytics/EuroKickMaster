@@ -66,10 +66,10 @@ const MatchClient = ({ matches }: Props) => {
     const targetDate = new Date(dateTimeString);
     const currentDate = new Date();
     return (
-      <div>
+      <>
         {currentDate < targetDate ? (
           <Grid container item xs={12} alignItems="center" justifyContent="center" sx={{ marginTop: 1 }}>
-            <Grid item xs={4}>
+            <Grid item xs={3}>
               <TextField
                 variant="outlined"
                 size="small"
@@ -92,8 +92,8 @@ const MatchClient = ({ matches }: Props) => {
                 }}
               />
             </Grid>
-            <Grid item xs={1}></Grid>
-            <Grid item xs={4}>
+            <Grid item xs={3}></Grid>
+            <Grid item xs={3}>
               <TextField
                 variant="outlined"
                 size="small"
@@ -137,7 +137,7 @@ const MatchClient = ({ matches }: Props) => {
             </Grid>
           </Grid>
         ) : null}
-      </div>
+      </>
     );
   };
   const result = (match: MatchProps) => {
