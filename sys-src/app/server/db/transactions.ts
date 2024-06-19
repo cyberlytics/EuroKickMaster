@@ -3,10 +3,22 @@ import { Player, Tipp } from './interfaces';
 import { PlayerTable, TippTable, db } from './schema';
 import { and, eq } from 'drizzle-orm';
 
+
+
+export async function getAllPlayers(): Promise<Player[]> {
+  try {
+    const result = await db.select().from(PlayerTable);
+    return result;
+  } catch (error) {
+    console.error("Error fetching all players:", error);
+    throw new Error("Failed to fetch players from database");
+  }
+}
+/*
 export async function getAllPlayers(): Promise<Player[]> {
   const result = await db.select().from(PlayerTable);
   return result;
-}
+}*/
 
 export async function getTippsByUserId(id: string): Promise<Tipp[]> {
   const result = await db.select().from(TippTable).where(eq(TippTable.userId, id));
@@ -44,5 +56,33 @@ export async function updatePlayerPoints(playerId: string, newPoints: number): P
   } catch (error) {
     console.error("Error updating player points:", error);
     throw error;
+  }
+}
+
+export async function updateTippWasAdded(userId: string, matchID: number): Promise<void> {
+  try {
+    await db.update(TippTable)
+      .set({ wasAdded: true })
+      .where(and(eq(TippTable.userId, userId), eq(TippTable.matchID, matchID)));
+  } catch (error) {
+    console.error("Error updating tipp wasAdded:", error);
+    throw error;
+  }
+}
+
+export async function getAllPlayersWithTipps(): Promise<{ player: Player, tipps: Tipp[] }[]> {
+  try {
+      const allPlayers: Player[] = await getAllPlayers();
+      const playersWithTipps: { player: Player, tipps: Tipp[] }[] = [];
+
+      for (const player of allPlayers) {
+          const tipps: Tipp[] = await getTippsByUserId(player.userId);
+          playersWithTipps.push({ player, tipps });
+      }
+
+      return playersWithTipps;
+  } catch (error) {
+      console.error('Fehler beim Abrufen der Spieler und Tipps:', error);
+      throw error; 
   }
 }

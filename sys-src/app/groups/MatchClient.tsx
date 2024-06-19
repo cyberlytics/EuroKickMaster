@@ -39,6 +39,7 @@ const MatchClient = ({ matches }: Props) => {
           userId: user.id, 
           matchID: matches[index].matchID,
           tipp: `${homeScoreBets[index]}:${awayScoreBets[index]}`,
+          wasAdded: false,
           createdAt: new Date(), 
           updatedAt: new Date(), 
         };

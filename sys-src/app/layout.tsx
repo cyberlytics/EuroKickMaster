@@ -32,10 +32,10 @@ export default function RootLayout({
           <nav style={{ position: 'fixed', top: 0, left: 0, width: '100%', backgroundColor: '#333', padding: '1em 0', textAlign: 'center', zIndex: 10 }}>
             <ul style={{ listStyle: 'none', display: 'flex', justifyContent: 'center', gap: '1em', margin: 0, padding: 0 }}>
               <li>
-                <Link href="/kotree">Turnierbaum</Link>
+                <Link href="/groups">Gruppenphase</Link>
               </li>
               <li>
-                <Link href="/groups">Gruppenphase</Link>
+                <Link href="/kotree">Turnierbaum</Link>
               </li>
               <li>
                 <Link href="/leaderboard">Rangliste</Link>

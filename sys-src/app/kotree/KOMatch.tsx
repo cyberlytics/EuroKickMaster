@@ -41,6 +41,7 @@ const KOMatch = (props: KOMatchProps) => {
           userId: user.id, 
           matchID: props.matchID,
           tipp: `${homeScoreBet}:${awayScoreBet}`,
+          wasAdded: false,
           createdAt: new Date(), 
           updatedAt: new Date(), 
         };
