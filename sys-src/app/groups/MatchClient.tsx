@@ -3,19 +3,18 @@ import React, { useState } from "react";
 import { Grid, Typography, Box, TextField, Button } from "@mui/material";
 import { MatchProps } from "./GroupMatchday";
 import { Tipp } from "../server/db/interfaces";
-import { useUser } from "@clerk/clerk-react";
 import { insertOrUpdateTipp } from "../server/db/transactions";
 import { checkForTipp, useTippData } from "../context/TippDataContext";
 import BetButton from "../components/BetButton";
+import { getUser } from "../server/checkUser";
 
 interface Props {
   matches: MatchProps[];
 }
 
 const MatchClient = ({ matches }: Props) => {
-  const {user}=useUser();
   const tippData = useTippData();
-
+  const user = getUser();
     const [homeScoreBets, setHomeScoreBets] = useState<{ [key: number]: number | undefined }>(() => {
       const initialBets: { [key: number]: number | undefined } = {};
       matches.forEach((match, index) => {
@@ -34,9 +33,9 @@ const MatchClient = ({ matches }: Props) => {
 
   const handleBetClick = (index: number): Promise<void> => {
     return new Promise<void>((resolve, reject) => {
-      if (user) {
+      if (user.userId) {
         const tipp: Tipp = {
-          userId: user.id, 
+          userId: user.userId, 
           matchID: matches[index].matchID,
           tipp: `${homeScoreBets[index]}:${awayScoreBets[index]}`,
           wasAdded: false,

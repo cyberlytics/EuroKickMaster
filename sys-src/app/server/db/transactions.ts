@@ -1,4 +1,5 @@
 "use server";
+import { AnyARecord } from 'dns';
 import { Player, Tipp } from './interfaces';
 import { PlayerTable, TippTable, db } from './schema';
 import { and, eq } from 'drizzle-orm';
@@ -27,12 +28,29 @@ export async function getTippsByUserId(id: string): Promise<Tipp[]> {
 
 export async function getPlayerByUserId(id: string): Promise<Player> {
   const result = await db.select().from(PlayerTable).where(eq(PlayerTable.userId, id));
+  console.log(id,result, 'HIA');
   return result[0];
 }
 
 export async function insertPlayer(player: Player): Promise<void> {
-  await db.insert(PlayerTable).values(player);
+  try {
+    await db.insert(PlayerTable).values(player);
+  } catch (error: any) {
+    if (error.code === '23505' && error.constraint === 'unique_idx') {
+      console.error('Email already exists:', player.email);
+    } else {
+      throw error; 
+    }
+  }
 }
+
+
+export async function deletePlayer(player: Player): Promise<void> {
+  await db.delete(PlayerTable).where(
+    eq(PlayerTable.userId, player.userId),
+  );
+}
+
 
 export async function insertOrUpdateTipp(tipp: Tipp): Promise<void> {
     const existingTipp = await db.select().from(TippTable)

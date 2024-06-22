@@ -4,6 +4,7 @@
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
+    "types": ["vitest/globals","@types/jest"],
     "strict": true,
     "noEmit": true,
     "esModuleInterop": true,

@@ -2,11 +2,14 @@
 import { ThemeProvider } from "@mui/material";
 import theme from "./styles/theme";
 import { MatchDataProvider } from "./context/MatchDataContext";
-import useCheckIfUserCreated from "./server/checkUser";
+import useCheckIfUserCreated, { getUser } from "./server/checkUser";
 import Link from 'next/link';
 
 export default function Home() {
-  useCheckIfUserCreated();
+  const { userId, email, username } = getUser(); // Retrieve user information
+
+  useCheckIfUserCreated({ userId, email, username }); // Pass user information to the hook
+
 
   return (
     <ThemeProvider theme={theme}>

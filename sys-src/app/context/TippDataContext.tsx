@@ -1,22 +1,26 @@
-import React, { createContext, useEffect, useState, useContext } from "react";
+import React, { createContext, useEffect, useContext, useState } from "react";
 import { getTippsByUserId } from "../server/db/transactions";
-import { useUser } from "@clerk/clerk-react";
 
 const TippDataContext = createContext<any>(null);
 
-export const TippDataProvider = ({ children }: any) => {
-  const { user } = useUser(); 
-  const [tippData, setTippData] = useState<any>(null);
+interface TippDataProviderProps {
+  userId: string | undefined;
+  children: React.ReactNode;
+}
 
+
+export const TippDataProvider = ({ userId, children }: TippDataProviderProps) => {
+  const [tippData, setTippData] = useState<any>(null);
+  console.log(userId);
   useEffect(() => {
-    if (user?.id) {
-      getTippsByUserId(user.id)
+    if (userId) {
+      getTippsByUserId(userId)
         .then((data) => {
           setTippData(data);
         })
         .catch((error) => console.error("Error fetching tipp data:", error));
     }
-  }, [user]);
+  }, [userId]);
 
   return (
     <TippDataContext.Provider value={tippData}>

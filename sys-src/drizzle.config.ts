@@ -15,4 +15,5 @@ export default defineConfig({
   dbCredentials: {
     url: POSTGRES_URL,
   },
+  
 });

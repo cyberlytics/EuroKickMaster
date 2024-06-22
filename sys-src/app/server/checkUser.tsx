@@ -1,31 +1,43 @@
 import { useEffect } from "react";
-import { useUser } from "@clerk/clerk-react";
 import { Player } from "../server/db/interfaces";
 import { getPlayerByUserId, insertPlayer } from "../server/db/transactions";
+import { useUser } from "@clerk/nextjs";
 
-const useCheckIfUserCreated = () => {
-  const { user } = useUser();
+interface UserProps {
+  userId: string | undefined;
+  email: string | undefined;
+  username: string | undefined | null;
+}
+
+const useCheckIfUserCreated = ({userId,email,username}:UserProps) => {
 
   useEffect(() => {
     const checkUser = async () => {
-      if (user && user.username && user.primaryEmailAddress?.emailAddress) {
-        const userInDB = await getPlayerByUserId(user.id);
+      if (userId && username && email) {
+        const userInDB = await getPlayerByUserId(userId);
         if (!userInDB) {
+          console.log(userId)
           const newPlayer: Player = {
-            userId: user.id,
-            name: user.username,
-            email: user.primaryEmailAddress.emailAddress,
+            userId: userId,
+            name: username,
+            email: email,
             points: 0,
             createdAt: new Date(),
             updatedAt: new Date(),
           };
-          await insertPlayer(newPlayer);
+            await insertPlayer(newPlayer);      
         }
       }
     };
 
     checkUser();
-  }, [user]);
+  }, [userId,email,username]);
 };
+
+export function getUser(): UserProps {
+  const { user } = useUser();
+  return {userId: user?.id, email: user?.primaryEmailAddress?.emailAddress, username: user?.username}
+}
+
 
 export default useCheckIfUserCreated;

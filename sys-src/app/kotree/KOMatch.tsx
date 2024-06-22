@@ -1,12 +1,11 @@
 "use client";
-
-import { Box, Button, Grid, TextField, Typography } from "@mui/material";
+import { Box, Grid, TextField, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { insertOrUpdateTipp } from "../server/db/transactions";
-import { useUser } from "@clerk/clerk-react";
 import { Tipp } from "../server/db/interfaces";
 import { checkForTipp, useTippData } from "../context/TippDataContext";
 import BetButton from "../components/BetButton";
+import { getUser } from "../server/checkUser";
 
 interface KOMatchProps {
   matchID: number;
@@ -24,7 +23,7 @@ interface KOMatchProps {
  * @returns JSX for KOMatch.
  */
 const KOMatch = (props: KOMatchProps) => {
-  const {user}=useUser();
+  const user=getUser();
   const tippData=useTippData();
   const [homeScoreBet, setHomeScoreBet] = useState<number | undefined>(
     Number(checkForTipp(tippData, props.matchID)?.split(':')[0]?.trim()) || undefined
@@ -36,9 +35,9 @@ const KOMatch = (props: KOMatchProps) => {
 
   const handleBetClick = (): Promise<void> => {
     return new Promise<void>((resolve, reject) => {
-      if (user) {
+      if (user && user.userId) {
         const tipp: Tipp = {
-          userId: user.id, 
+          userId: user.userId, 
           matchID: props.matchID,
           tipp: `${homeScoreBet}:${awayScoreBet}`,
           wasAdded: false,
