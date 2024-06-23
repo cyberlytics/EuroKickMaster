@@ -14,16 +14,15 @@ export interface MatchProps {
 
 interface MatchdayProps {
   matchday: number;
-  group: string;
   matches: MatchProps[];
 }
 
-const Matchday = ({ matchday, group, matches }: MatchdayProps) => {
+const Matchday = ({ matchday, matches }: MatchdayProps) => {
   return (
     <Card variant="outlined" sx={{ marginTop: 2 }}>
       <CardContent>
         <Typography variant="h5" component="div">
-          {`Spieltag ${matchday} - Gruppe ${group}`}
+          {`Spieltag ${matchday}`}
         </Typography>
         <MatchClient matches={matches} />
       </CardContent>
