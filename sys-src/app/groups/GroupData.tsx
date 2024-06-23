@@ -108,18 +108,19 @@ const groupMatches: Record<string, any[]> = {
   E: [],
   F: [],
 };
-const TestData = () => {
+const GroupData = () => {
   const context = useContext(MatchDataContext);
   if (!context) {
     return <div>Lade Spiele...</div>;
   }
-
+  console.log("context", context);
   const { matchData, checkForUpdate } = context;
 
   if (!matchData) {
     return <div>Lade Spiele...</div>;
   }
 
+  console.log("matchData", matchData);
   // check for match update from round of 16 - final
   checkForUpdate(1);
   checkForUpdate(2);
@@ -270,17 +271,6 @@ function transformMatchday(matchday: any, day: number) {
         }
       }
     }
-
-    // Check team2's group and add to groupMatches if not already added
-    for (const groupName in groupMapping) {
-      if (groupMapping[groupName].includes(match.team2.teamName) && !addedToGroup) {
-        if (!groupMatches[groupName].some((m: any) => isEqualMatch(m, match))) {
-          match.matchday = day;
-          groupMatches[groupName].push(match);
-          addedToGroup = true;
-        }
-      }
-    }
   });
 }
 
@@ -298,4 +288,4 @@ function updateTeamStats(teamStats: TeamStats, goalsFor: number, goalsAgainst: n
   teamStats.goalDifference += goalsFor - goalsAgainst;
 }
 
-export default TestData;
+export default GroupData;

@@ -1,5 +1,4 @@
 "use client";
-import { Card } from "@mui/material";
 import React, { useState } from "react";
 import GroupRanking from "./GroupRanking";
 import DefaultButton from "../components/DefaultButton";
@@ -39,6 +38,9 @@ interface Props {
 }
 
 const Group = ({ groupName, groupTeams, matchdaysGroup }: Props) => {
+  console.log("groupName", groupName);
+  console.log("groupTeams", groupTeams);
+  console.log("matchdaysGroup", matchdaysGroup);
   const handleShowDetails = () => {
     if (matchdayvisible) {
       setButtonText("Mehr Anzeigen");
