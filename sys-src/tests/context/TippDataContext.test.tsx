@@ -33,7 +33,7 @@ describe('TippDataProvider', () => {
     mockGetTippsByUserId.mockResolvedValueOnce(mockData);
 
     render(
-      <TippDataProvider userId="testUserId">
+      <TippDataProvider>
         <TestComponent />
       </TippDataProvider>
     );
@@ -44,7 +44,7 @@ describe('TippDataProvider', () => {
 
   it('checks if no data is displayed, when data is undefined', () => {
     render(
-      <TippDataProvider userId={undefined}>
+      <TippDataProvider>
         <TestComponent />
       </TippDataProvider>
     );

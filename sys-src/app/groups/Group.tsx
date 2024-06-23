@@ -5,7 +5,7 @@ import GroupRanking from "./GroupRanking";
 import DefaultButton from "../components/DefaultButton";
 import GroupMatchday from "./GroupMatchday";
 import { TippDataProvider } from "../context/TippDataContext";
-import { getUser } from "../server/checkUser";
+import { useUser } from "@clerk/nextjs";
 
 interface Props {
   groupName: string;
@@ -53,9 +53,8 @@ const Group = ({ groupName, groupTeams, matchdaysGroup }: Props) => {
   };
   const [matchdayvisible, setMatchdayVisibility] = useState(false);
   const [buttonText, setButtonText] = useState("Mehr Anzeigen");
-  const user = getUser();
   return (
-    <TippDataProvider userId={user?.userId}>
+    <TippDataProvider>
       <GroupRanking groupName={"Gruppe " + groupName} teams={groupTeams} />
       <DefaultButton text={buttonText} onClick={handleShowDetails}></DefaultButton>
       {matchdayvisible &&

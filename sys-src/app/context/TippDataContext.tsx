@@ -1,26 +1,21 @@
 import React, { createContext, useEffect, useContext, useState } from "react";
 import { getTippsByUserId } from "../server/db/transactions";
+import { useUser } from "@clerk/nextjs";
 
 const TippDataContext = createContext<any>(null);
 
-interface TippDataProviderProps {
-  userId: string | undefined;
-  children: React.ReactNode;
-}
-
-
-export const TippDataProvider = ({ userId, children }: TippDataProviderProps) => {
+export const TippDataProvider = ({ children }: any) => {
   const [tippData, setTippData] = useState<any>(null);
-  console.log(userId);
+  const { user } = useUser();
   useEffect(() => {
-    if (userId) {
-      getTippsByUserId(userId)
+    if (user?.id) {
+      getTippsByUserId(user.id)
         .then((data) => {
           setTippData(data);
         })
         .catch((error) => console.error("Error fetching tipp data:", error));
     }
-  }, [userId]);
+  }, [user]);
 
   return (
     <TippDataContext.Provider value={tippData}>
