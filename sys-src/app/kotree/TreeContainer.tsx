@@ -21,6 +21,7 @@ const KOTree = () => {
     return <div>Lade Spiele...</div>;
   }
 
+  console.log(matchData);
   // check for match update from round of 16 - final
   checkForUpdate(4);
   checkForUpdate(5);
@@ -31,17 +32,6 @@ const KOTree = () => {
   const viertlfinals = matchData[4];
   const halbfinals = matchData[5];
   const finale = matchData[6];
-
-  const formatDateTime = (date: Date) => {
-    const parsedDate = date instanceof Date ? date : new Date(date);
-
-    const day = String(parsedDate.getDate()).padStart(2, "0");
-    const month = String(parsedDate.getMonth() + 1).padStart(2, "0");
-    const hours = String(parsedDate.getHours()).padStart(2, "0");
-    const minutes = String(parsedDate.getMinutes()).padStart(2, "0");
-
-    return `${day}.${month} ${hours}:${minutes}`;
-  };
 
   return (
     <Box sx={{ padding: 2 }}>
@@ -55,9 +45,7 @@ const KOTree = () => {
         {/* Achtelfinale - Oben */}
         <Grid item xs={12} sx={{ overflowX: "auto", width: "100%" }}>
           <Box sx={{ display: "flex", alignItems: "center", width: "100%" }}>
-            {achtelfinals.slice(0, 4).map((match: any, index: number) => (
               <Box
-                key={index}
                 sx={{
                   minWidth: "200px",
                   marginRight: 2,
@@ -67,22 +55,96 @@ const KOTree = () => {
                 }}
               >
                 <KOMatch
-                  homeTeam={match.team1.teamName}
-                  awayTeam={match.team2.teamName}
+                  homeTeam={achtelfinals[7].team1.teamName}
+                  awayTeam={achtelfinals[7].team2.teamName}
                   actualScoreHome={
-                    match.matchIsFinished
-                      ? match.matchResults[0].pointsTeam1
+                    achtelfinals[7].matchIsFinished
+                      ? achtelfinals[7].matchResults[0].pointsTeam1
                       : undefined
                   }
                   actualScoreAway={
-                    match.matchIsFinished
-                      ? match.matchResults[0].pointsTeam2
+                    achtelfinals[7].matchIsFinished
+                      ? achtelfinals[7].matchResults[0].pointsTeam2
                       : undefined
                   }
-                  date={formatDateTime(match.matchDateTime)}
+                  date={achtelfinals[7].matchDateTime}
                 />
               </Box>
-            ))}
+              <Box
+                sx={{
+                  minWidth: "200px",
+                  marginRight: 2,
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "center",
+                }}
+              >
+                <KOMatch
+                  homeTeam={achtelfinals[6].team1.teamName}
+                  awayTeam={achtelfinals[6].team2.teamName}
+                  actualScoreHome={
+                    achtelfinals[6].matchIsFinished
+                      ? achtelfinals[6].matchResults[0].pointsTeam1
+                      : undefined
+                  }
+                  actualScoreAway={
+                    achtelfinals[6].matchIsFinished
+                      ? achtelfinals[6].matchResults[0].pointsTeam2
+                      : undefined
+                  }
+                  date={achtelfinals[6].matchDateTime}
+                />
+              </Box>
+              <Box
+                sx={{
+                  minWidth: "200px",
+                  marginRight: 2,
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "center",
+                }}
+              >
+                <KOMatch
+                  homeTeam={achtelfinals[2].team1.teamName}
+                  awayTeam={achtelfinals[2].team2.teamName}
+                  actualScoreHome={
+                    achtelfinals[2].matchIsFinished
+                      ? achtelfinals[2].matchResults[0].pointsTeam1
+                      : undefined
+                  }
+                  actualScoreAway={
+                    achtelfinals[2].matchIsFinished
+                      ? achtelfinals[2].matchResults[0].pointsTeam2
+                      : undefined
+                  }
+                  date={achtelfinals[2].matchDateTime}
+                />
+              </Box>
+              <Box
+                sx={{
+                  minWidth: "200px",
+                  marginRight: 2,
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "center",
+                }}
+              >
+                <KOMatch
+                  homeTeam={achtelfinals[0].team1.teamName}
+                  awayTeam={achtelfinals[0].team2.teamName}
+                  actualScoreHome={
+                    achtelfinals[0].matchIsFinished
+                      ? achtelfinals[0].matchResults[0].pointsTeam1
+                      : undefined
+                  }
+                  actualScoreAway={
+                    achtelfinals[0].matchIsFinished
+                      ? achtelfinals[0].matchResults[0].pointsTeam2
+                      : undefined
+                  }
+                  date={achtelfinals[0].matchDateTime}
+                />
+              </Box>
           </Box>
         </Grid>
         {/* Viertelfinale - Oben */}
@@ -100,19 +162,19 @@ const KOTree = () => {
               }}
             >
               <KOMatch
-                homeTeam={viertlfinals[0].team1.teamName}
-                awayTeam={viertlfinals[0].team2.teamName}
+                homeTeam={viertlfinals[3].team1.teamName}
+                awayTeam={viertlfinals[3].team2.teamName}
                 actualScoreHome={
-                  viertlfinals[0].matchIsFinished
-                    ? viertlfinals[0].matchResults[0].pointsTeam1
+                  viertlfinals[3].matchIsFinished
+                    ? viertlfinals[3].matchResults[0].pointsTeam1
                     : undefined
                 }
                 actualScoreAway={
-                  viertlfinals[0].matchIsFinished
-                    ? viertlfinals[0].matchResults[0].pointsTeam2
+                  viertlfinals[3].matchIsFinished
+                    ? viertlfinals[3].matchResults[0].pointsTeam2
                     : undefined
                 }
-                date={formatDateTime(viertlfinals[0].matchDateTime)}
+                date={viertlfinals[3].matchDateTime}
               />
             </Box>
             <Box
@@ -125,76 +187,24 @@ const KOTree = () => {
               }}
             >
               <KOMatch
-                homeTeam={viertlfinals[1].team1.teamName}
-                awayTeam={viertlfinals[1].team2.teamName}
+                homeTeam={viertlfinals[2].team1.teamName}
+                awayTeam={viertlfinals[2].team2.teamName}
                 actualScoreHome={
-                  viertlfinals[1].matchIsFinished
-                    ? viertlfinals[1].matchResults[0].pointsTeam1
+                  viertlfinals[2].matchIsFinished
+                    ? viertlfinals[2].matchResults[0].pointsTeam1
                     : undefined
                 }
                 actualScoreAway={
-                  viertlfinals[1].matchIsFinished
-                    ? viertlfinals[1].matchResults[0].pointsTeam2
+                  viertlfinals[2].matchIsFinished
+                    ? viertlfinals[2].matchResults[0].pointsTeam2
                     : undefined
                 }
-                date={formatDateTime(viertlfinals[1].matchDateTime)}
+                date={viertlfinals[2].matchDateTime}
               />
             </Box>
           </Box>
         </Grid>
         {/* Halbfinale - Oben */}
-        <Grid item xs={12} sx={{ overflowX: "auto", whiteSpace: "nowrap" }}>
-          {halbfinals.slice(0, 1).map((match: any, index: number) => (
-            <Box
-              key={index}
-              sx={{
-                display: "inline-block",
-                minWidth: "200px",
-                marginRight: 2,
-              }}
-            >
-              <KOMatch
-                homeTeam={match.team1.teamName}
-                awayTeam={match.team2.teamName}
-                actualScoreHome={
-                  match.matchIsFinished
-                    ? match.matchResults[0].pointsTeam1
-                    : undefined
-                }
-                actualScoreAway={
-                  match.matchIsFinished
-                    ? match.matchResults[0].pointsTeam2
-                    : undefined
-                }
-                date={formatDateTime(match.matchDateTime)}
-              />
-            </Box>
-          ))}
-        </Grid>
-        {/* Finale */}
-        <Grid item xs={12} sx={{ overflowX: "auto", whiteSpace: "nowrap" }}>
-          <Box
-            sx={{ display: "inline-block", minWidth: "200px", marginRight: 2 }}
-          >
-            <KOMatch
-              homeTeam={finale[0].team1.teamName}
-              awayTeam={finale[0].team2.teamName}
-              actualScoreHome={
-                finale[0].matchIsFinished
-                  ? finale[0].matchResults[0].pointsTeam1
-                  : undefined
-              }
-              actualScoreAway={
-                finale[0].matchIsFinished
-                  ? finale[0].matchResults[0].pointsTeam2
-                  : undefined
-              }
-              date={formatDateTime(finale[0].matchDateTime)}
-              isFinal={true}
-            />
-          </Box>
-        </Grid>
-        {/* Halbfinale - Unten */}
         <Grid item xs={12} sx={{ overflowX: "auto", whiteSpace: "nowrap" }}>
           {halbfinals.slice(1).map((match: any, index: number) => (
             <Box
@@ -218,7 +228,59 @@ const KOTree = () => {
                     ? match.matchResults[0].pointsTeam2
                     : undefined
                 }
-                date={formatDateTime(match.matchDateTime)}
+                date={match.matchDateTime}
+              />
+            </Box>
+          ))}
+        </Grid>
+        {/* Finale */}
+        <Grid item xs={12} sx={{ overflowX: "auto", whiteSpace: "nowrap" }}>
+          <Box
+            sx={{ display: "inline-block", minWidth: "200px", marginRight: 2 }}
+          >
+            <KOMatch
+              homeTeam={finale[0].team1.teamName}
+              awayTeam={finale[0].team2.teamName}
+              actualScoreHome={
+                finale[0].matchIsFinished
+                  ? finale[0].matchResults[0].pointsTeam1
+                  : undefined
+              }
+              actualScoreAway={
+                finale[0].matchIsFinished
+                  ? finale[0].matchResults[0].pointsTeam2
+                  : undefined
+              }
+              date={finale[0].matchDateTime}
+              isFinal={true}
+            />
+          </Box>
+        </Grid>
+        {/* Halbfinale - Unten */}
+        <Grid item xs={12} sx={{ overflowX: "auto", whiteSpace: "nowrap" }}>
+          {halbfinals.slice(0, 1).map((match: any, index: number) => (
+            <Box
+              key={index}
+              sx={{
+                display: "inline-block",
+                minWidth: "200px",
+                marginRight: 2,
+              }}
+            >
+              <KOMatch
+                homeTeam={match.team1.teamName}
+                awayTeam={match.team2.teamName}
+                actualScoreHome={
+                  match.matchIsFinished
+                    ? match.matchResults[0].pointsTeam1
+                    : undefined
+                }
+                actualScoreAway={
+                  match.matchIsFinished
+                    ? match.matchResults[0].pointsTeam2
+                    : undefined
+                }
+                date={match.matchDateTime}
               />
             </Box>
           ))}
@@ -238,19 +300,19 @@ const KOTree = () => {
               }}
             >
               <KOMatch
-                homeTeam={viertlfinals[2].team1.teamName}
-                awayTeam={viertlfinals[2].team2.teamName}
+                homeTeam={viertlfinals[1].team1.teamName}
+                awayTeam={viertlfinals[1].team2.teamName}
                 actualScoreHome={
-                  viertlfinals[2].matchIsFinished
-                    ? viertlfinals[2].matchResults[0].pointsTeam1
+                  viertlfinals[1].matchIsFinished
+                    ? viertlfinals[1].matchResults[0].pointsTeam1
                     : undefined
                 }
                 actualScoreAway={
-                  viertlfinals[2].matchIsFinished
-                    ? viertlfinals[2].matchResults[0].pointsTeam2
+                  viertlfinals[1].matchIsFinished
+                    ? viertlfinals[1].matchResults[0].pointsTeam2
                     : undefined
                 }
-                date={formatDateTime(viertlfinals[2].matchDateTime)}
+                date={viertlfinals[1].matchDateTime}
               />
             </Box>
             <Box
@@ -263,19 +325,19 @@ const KOTree = () => {
               }}
             >
               <KOMatch
-                homeTeam={viertlfinals[3].team1.teamName}
-                awayTeam={viertlfinals[3].team2.teamName}
+                homeTeam={viertlfinals[0].team1.teamName}
+                awayTeam={viertlfinals[0].team2.teamName}
                 actualScoreHome={
-                  viertlfinals[3].matchIsFinished
-                    ? viertlfinals[3].matchResults[0].pointsTeam1
+                  viertlfinals[0].matchIsFinished
+                    ? viertlfinals[0].matchResults[0].pointsTeam1
                     : undefined
                 }
                 actualScoreAway={
-                  viertlfinals[3].matchIsFinished
-                    ? viertlfinals[3].matchResults[0].pointsTeam2
+                  viertlfinals[0].matchIsFinished
+                    ? viertlfinals[0].matchResults[0].pointsTeam2
                     : undefined
                 }
-                date={formatDateTime(viertlfinals[2].matchDateTime)}
+                date={viertlfinals[0].matchDateTime}
               />
             </Box>
           </Box>
@@ -283,9 +345,7 @@ const KOTree = () => {
         {/* Achtelfinale - Unten */}
         <Grid item xs={12} sx={{ overflowX: "auto", width: "100%" }}>
           <Box sx={{ display: "flex", alignItems: "center", width: "100%" }}>
-            {achtelfinals.slice(4).map((match: any, index: number) => (
               <Box
-                key={index}
                 sx={{
                   minWidth: "200px",
                   marginRight: 2,
@@ -295,22 +355,97 @@ const KOTree = () => {
                 }}
               >
                 <KOMatch
-                  homeTeam={match.team1.teamName}
-                  awayTeam={match.team2.teamName}
+                  homeTeam={achtelfinals[5].team1.teamName}
+                  awayTeam={achtelfinals[5].team2.teamName}
                   actualScoreHome={
-                    match.matchIsFinished
-                      ? match.matchResults[0].pointsTeam1
+                    achtelfinals[5].matchIsFinished
+                      ? achtelfinals[5].matchResults[0].pointsTeam1
                       : undefined
                   }
                   actualScoreAway={
-                    match.matchIsFinished
-                      ? match.matchResults[0].pointsTeam2
+                    achtelfinals[5].matchIsFinished
+                      ? achtelfinals[5].matchResults[0].pointsTeam2
                       : undefined
                   }
-                  date={formatDateTime(match.matchDateTime)}
+                  date={achtelfinals[5].matchDateTime}
                 />
               </Box>
-            ))}
+              <Box
+                sx={{
+                  minWidth: "200px",
+                  marginRight: 2,
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "center",
+                }}
+              >
+                <KOMatch
+                  homeTeam={achtelfinals[4].team1.teamName}
+                  awayTeam={achtelfinals[4].team2.teamName}
+                  actualScoreHome={
+                    achtelfinals[4].matchIsFinished
+                      ? achtelfinals[4].matchResults[0].pointsTeam1
+                      : undefined
+                  }
+                  actualScoreAway={
+                    achtelfinals[4].matchIsFinished
+                      ? achtelfinals[4].matchResults[0].pointsTeam2
+                      : undefined
+                  }
+                  date={achtelfinals[4].matchDateTime}
+                />
+              </Box>
+              <Box
+                sx={{
+                  minWidth: "200px",
+                  marginRight: 2,
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "center",
+                }}
+              >
+                <KOMatch
+                  homeTeam={achtelfinals[3].team1.teamName}
+                  awayTeam={achtelfinals[3].team2.teamName}
+                  actualScoreHome={
+                    achtelfinals[3].matchIsFinished
+                      ? achtelfinals[3].matchResults[0].pointsTeam1
+                      : undefined
+                  }
+                  actualScoreAway={
+                    achtelfinals[3].matchIsFinished
+                      ? achtelfinals[3].matchResults[0].pointsTeam2
+                      : undefined
+                  }
+                  date={achtelfinals[3].matchDateTime}
+                />
+              </Box>
+              <Box
+                sx={{
+                  minWidth: "200px",
+                  marginRight: 2,
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "center",
+                }}
+              >
+                <KOMatch
+                  homeTeam={achtelfinals[1].team1.teamName}
+                  awayTeam={achtelfinals[1].team2.teamName}
+                  actualScoreHome={
+                    achtelfinals[1].matchIsFinished
+                      ? achtelfinals[1].matchResults[0].pointsTeam1
+                      : undefined
+                  }
+                  actualScoreAway={
+                    achtelfinals[1].matchIsFinished
+                      ? achtelfinals[1].matchResults[0].pointsTeam2
+                      : undefined
+                  }
+                  date={achtelfinals[1].matchDateTime}
+                />
+              </Box>
+
           </Box>
         </Grid>
       </Grid>

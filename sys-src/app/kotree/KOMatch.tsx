@@ -12,7 +12,7 @@ interface KOMatchProps {
   awayTeam?: string;
   actualScoreHome?: number;
   actualScoreAway?: number;
-  date?: string;
+  date: Date;
   isFinal?: boolean;
 }
 
@@ -22,8 +22,9 @@ interface KOMatchProps {
  * @returns JSX for KOMatch.
  */
 const KOMatch = (props: KOMatchProps) => {
-  const {user}=useUser();
-  const tippData=useTippData();
+  const { user } = useUser();
+  const tippData = useTippData();
+  const isBetDisabled = props.homeTeam === "noch offen" || props.awayTeam === "noch offen" || Date.now() > props.date.getTime();
   const [homeScoreBet, setHomeScoreBet] = useState<number | undefined>(
     Number(checkForTipp(tippData, props.homeTeam, props.awayTeam)?.split(':')[0]?.trim()) || undefined
   );
@@ -52,6 +53,16 @@ const KOMatch = (props: KOMatchProps) => {
     });
   };
 
+  const formatDateTime = (date: Date) => {
+    const parsedDate = date instanceof Date ? date : new Date(date);
+
+    const day = String(parsedDate.getDate()).padStart(2, "0");
+    const month = String(parsedDate.getMonth() + 1).padStart(2, "0");
+    const hours = String(parsedDate.getHours()).padStart(2, "0");
+    const minutes = String(parsedDate.getMinutes()).padStart(2, "0");
+
+    return `${day}.${month} ${hours}:${minutes}`;
+  };
 
   return (
     <Box
@@ -83,6 +94,7 @@ const KOMatch = (props: KOMatchProps) => {
           <Grid container spacing={1} alignItems="center" mt={1}>
             <Grid item xs={6}>
               <TextField
+                disabled={isBetDisabled}
                 variant="outlined"
                 size="small"
                 type="number"
@@ -106,6 +118,7 @@ const KOMatch = (props: KOMatchProps) => {
             </Grid>
             <Grid item xs={6}>
               <TextField
+                disabled={isBetDisabled}
                 variant="outlined"
                 size="small"
                 type="number"
@@ -141,9 +154,10 @@ const KOMatch = (props: KOMatchProps) => {
 
         <Grid item xs={4}>
           <Typography variant="body1" textAlign="center" sx={{ fontSize: props.isFinal ? "16px" : "14px" }}>
-            {props.date ? props.date : "-"}
+            {props.date ? formatDateTime(props.date) : "-"}
           </Typography>
           <Button
+            disabled={isBetDisabled}
             variant="contained"
             color="primary"
             size="small"
