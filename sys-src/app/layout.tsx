@@ -42,7 +42,7 @@ export default function RootLayout({
                 </li>
               </ul>
             </nav>
-            <header style={{ position: 'fixed', top: 0, right: 0, padding: '1em' }}>
+            <header style={{ position: 'fixed', top: 0, right: 0, padding: '1em' , zIndex:11 }}>
               <SignedOut>
                 <SignInButton />
               </SignedOut>

@@ -51,7 +51,7 @@ const useCheckResultsAndUpdatePoints = () => {
                 let updatedPoints = player.points;
 
                 if (matchResult === tippResult) {
-                  updatedPoints += 4;
+                  updatedPoints += 3;
                 } else {
                   const matchPointsTeam1 = matchingMatch.matchResults[0].pointsTeam1;
                   const matchPointsTeam2 = matchingMatch.matchResults[0].pointsTeam2;
@@ -62,13 +62,13 @@ const useCheckResultsAndUpdatePoints = () => {
                   const tippGoalDifference = Math.abs(tippPointsTeam1 - tippPointsTeam2);
 
                   if (matchGoalDifference === tippGoalDifference) {
-                    updatedPoints += 3;
+                    updatedPoints += 2;
                   } else {
                     const matchWinner = matchPointsTeam1 > matchPointsTeam2 ? 'Team1' : 'Team2';
                     const tippWinner = tippPointsTeam1 > tippPointsTeam2 ? 'Team1' : 'Team2';
 
                     if (matchWinner === tippWinner) {
-                      updatedPoints += 2;
+                      updatedPoints += 1;
                     }
                   }
                 }
