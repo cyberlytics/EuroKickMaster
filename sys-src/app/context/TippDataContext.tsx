@@ -1,6 +1,6 @@
 import React, { createContext, useEffect, useContext, useState } from "react";
 import { getTippsByUserId } from "../server/db/transactions";
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "@clerk/nextjs";
 
 
 const TippDataContext = createContext<any>(null);

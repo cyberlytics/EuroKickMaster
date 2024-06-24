@@ -3,7 +3,7 @@
 import { Box, Button, Grid, TextField, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { insertOrUpdateTipp } from "../server/db/transactions";
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "@clerk/nextjs";
 import { Tipp } from "../server/db/interfaces";
 import { checkForTipp, useTippData } from "../context/TippDataContext";
 import BetButton from "../components/BetButton";
@@ -43,7 +43,8 @@ const KOMatch = (props: KOMatchProps) => {
           matchID: props.matchID,
           tipp: `${homeScoreBet}:${awayScoreBet}`,
           createdAt: new Date(), 
-          updatedAt: new Date(), 
+          updatedAt: new Date(),
+          wasAdded: false, 
         };
         insertOrUpdateTipp(tipp)
           .then(() => resolve())
