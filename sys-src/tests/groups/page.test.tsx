@@ -1,4 +1,3 @@
-import React from "react";
 import { render, screen } from "@testing-library/react";
 import Page from "../../app/groups/page";
 
@@ -7,7 +6,6 @@ describe("page", () => {
     render(<Page />);
     const heading = screen.getByRole("heading");
 
-    expect(heading).toBeInTheDocument();
     expect(heading).toHaveTextContent(/group stage/i);
   });
 });

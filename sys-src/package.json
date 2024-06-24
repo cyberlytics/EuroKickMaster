@@ -12,7 +12,8 @@
     "drizzle:push": "drizzle-kit push:pg",
     "drizzle:seed": "node --loader esbuild-register/loader -r esbuild-register ./src/db/seed.ts",
     "test": "vitest",
-    "test:ui": "vitest --ui"
+    "test:ui": "vitest --ui",
+    "coverage": "vitest --ui --coverage.enabled=true"
   },
   "dependencies": {
     "@clerk/clerk-react": "^5.2.4",
@@ -48,6 +49,7 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "@vitejs/plugin-react": "^4.2.1",
+    "@vitest/coverage-v8": "^1.6.0",
     "@vitest/ui": "^1.6.0",
     "daisyui": "^4.11.1",
     "drizzle-kit": "^0.22.7",

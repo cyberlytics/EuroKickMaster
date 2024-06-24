@@ -1,4 +1,3 @@
-import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import GroupData from "../../app/groups/GroupData";
 import { MatchDataContext } from "../../app/context/MatchDataContext";
