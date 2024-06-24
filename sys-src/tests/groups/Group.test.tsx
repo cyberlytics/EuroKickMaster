@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { ClerkProvider } from "@clerk/nextjs";
+import { ClerkProvider } from "@clerk/clerk-react";
 import Group from "../../app/groups/Group";
 import dotenv from "dotenv";
 

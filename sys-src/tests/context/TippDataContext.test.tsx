@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { getTippsByUserId } from '../../app/server/db/transactions';
 import { TippDataProvider, checkForTipp, useTippData } from '../../app/context/TippDataContext';
 import { Tipp } from '../../app/server/db/interfaces';
-import { ClerkProvider } from '@clerk/nextjs';
+import { ClerkProvider } from '@clerk/clerk-react';
 import dotenv from "dotenv";
 
 dotenv.config();
