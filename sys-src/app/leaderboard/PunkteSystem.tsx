@@ -87,7 +87,6 @@ const useCheckResultsAndUpdatePoints = () => {
     fetchDataAndCheckResults();
   }, [context, user]);
 };
-
 const PointsUpdater = () => {
   useCheckResultsAndUpdatePoints();
   return null; 
