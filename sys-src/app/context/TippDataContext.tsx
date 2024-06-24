@@ -2,11 +2,13 @@ import React, { createContext, useEffect, useContext, useState } from "react";
 import { getTippsByUserId } from "../server/db/transactions";
 import { useUser } from "@clerk/nextjs";
 
+
 const TippDataContext = createContext<any>(null);
 
 export const TippDataProvider = ({ children }: any) => {
+  const { user } = useUser(); 
   const [tippData, setTippData] = useState<any>(null);
-  const { user } = useUser();
+
   useEffect(() => {
     if (user?.id) {
       getTippsByUserId(user.id)

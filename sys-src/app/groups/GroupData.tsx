@@ -75,7 +75,6 @@ type TransformedMatch = {
   time: string;
   scoreTeam1?: number;
   scoreTeam2?: number;
-  matchId: number;
 };
 
 type TransformedData = {
@@ -195,7 +194,6 @@ const GroupData = () => {
         team2: team2.teamName,
         date,
         time,
-        matchId: match.matchID,
       };
 
       // Adding score if the match has ended and results are available

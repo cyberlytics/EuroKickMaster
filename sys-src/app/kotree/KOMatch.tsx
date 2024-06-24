@@ -5,7 +5,7 @@ import { insertOrUpdateTipp } from "../server/db/transactions";
 import { Tipp } from "../server/db/interfaces";
 import { checkForTipp, useTippData } from "../context/TippDataContext";
 import BetButton from "../components/BetButton";
-import { getUser } from "../server/checkUser";
+import { useUser } from "@clerk/nextjs";
 
 interface KOMatchProps {
   matchID: number;
@@ -23,7 +23,7 @@ interface KOMatchProps {
  * @returns JSX for KOMatch.
  */
 const KOMatch = (props: KOMatchProps) => {
-  const user=getUser();
+  const {user}=useUser();
   const tippData=useTippData();
   const [homeScoreBet, setHomeScoreBet] = useState<number | undefined>(
     Number(checkForTipp(tippData, props.matchID)?.split(':')[0]?.trim()) || undefined
@@ -35,9 +35,9 @@ const KOMatch = (props: KOMatchProps) => {
 
   const handleBetClick = (): Promise<void> => {
     return new Promise<void>((resolve, reject) => {
-      if (user && user.userId) {
+      if (user) {
         const tipp: Tipp = {
-          userId: user.userId, 
+          userId: user.id, 
           matchID: props.matchID,
           tipp: `${homeScoreBet}:${awayScoreBet}`,
           wasAdded: false,

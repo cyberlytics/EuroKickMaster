@@ -8,13 +8,20 @@ dotenvEx.expand(dotenv.config());
 
 export default defineConfig({
     plugins:[react()],
-    test:{
+    test: {
         environment: 'jsdom',
-        setupFiles: './tests/setup.ts',
         globals: true,
+        setupFiles:'tests/setup.ts',
         coverage: {
-        provider: 'v8',
-        reporter: ['text', 'json', 'html'], 
-        },
+            provider: 'v8',
+            reporter: ['text', 'json', 'html'],
+            exclude: [
+                '*.config*',
+                'envConfig.ts',
+                'middleware.ts',
+                '.next',
+                'app/styles',
+              ],
+            },
     }
 })

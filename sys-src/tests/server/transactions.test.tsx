@@ -1,31 +1,10 @@
 "use server";
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { Player } from "../../app/server/db/interfaces";
-import { deletePlayer, getAllPlayers, getAllPlayersWithTipps, getPlayerByUserId, getTippsByUserId, insertPlayer } from "../../app/server/db/transactions";
+import { describe, it, expect } from 'vitest';
+import { getAllPlayers, getAllPlayersWithTipps, getPlayerByUserId, getTippsByUserId } from "../../app/server/db/transactions";
 
 
 
 describe('Database Functions', () => {
-  let TestUser: Player;
-
-  beforeAll(async () => {
-
-    const testUser = {
-      userId: 'test1',
-      name: 'Test User',
-      email: 'testuser@example.com',
-      points: 0,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    };
-    TestUser= testUser;
-    await insertPlayer(testUser)
-  });
-
-  afterAll(async () => {
-    await deletePlayer(TestUser)
-  });
-
   it('checks if players with tipps are fetched', async () => {
     const playersWithTipps = await getAllPlayersWithTipps();
     expect(playersWithTipps).toBeDefined();

@@ -3,7 +3,7 @@ import React, { useContext, useEffect } from "react";
 import { MatchDataContext } from "../context/MatchDataContext";
 import { Tipp, Player } from "../server/db/interfaces";
 import { updatePlayerPoints, updateTippWasAdded, getAllPlayersWithTipps } from "../server/db/transactions";
-import { getUser } from "../server/checkUser";
+import { useUser } from "@clerk/nextjs";
 
 async function fetchPlayersAndTips(): Promise<{ players: Player[], tips: Tipp[] }> {
   try {
@@ -21,7 +21,7 @@ async function fetchPlayersAndTips(): Promise<{ players: Player[], tips: Tipp[] 
 
 const useCheckResultsAndUpdatePoints = () => {
   const context = useContext(MatchDataContext);
-  const user = getUser();
+  const user = useUser();
 
   useEffect(() => {
     const fetchDataAndCheckResults = async () => {

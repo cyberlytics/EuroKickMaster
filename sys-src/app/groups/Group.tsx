@@ -4,7 +4,6 @@ import GroupRanking from "./GroupRanking";
 import DefaultButton from "../components/DefaultButton";
 import GroupMatchday from "./GroupMatchday";
 import { TippDataProvider } from "../context/TippDataContext";
-import { useUser } from "@clerk/nextjs";
 
 interface Props {
   groupName: string;

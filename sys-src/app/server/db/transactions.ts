@@ -28,7 +28,6 @@ export async function getTippsByUserId(id: string): Promise<Tipp[]> {
 
 export async function getPlayerByUserId(id: string): Promise<Player> {
   const result = await db.select().from(PlayerTable).where(eq(PlayerTable.userId, id));
-  console.log(id,result, 'HIA');
   return result[0];
 }
 

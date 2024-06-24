@@ -6,7 +6,8 @@ import { Tipp } from "../server/db/interfaces";
 import { insertOrUpdateTipp } from "../server/db/transactions";
 import { checkForTipp, useTippData } from "../context/TippDataContext";
 import BetButton from "../components/BetButton";
-import { getUser } from "../server/checkUser";
+import { useUser } from "@clerk/nextjs";
+
 
 interface Props {
   matches: MatchProps[];
@@ -14,7 +15,7 @@ interface Props {
 
 const MatchClient = ({ matches }: Props) => {
   const tippData = useTippData();
-  const user = getUser();
+  const { user } = useUser();
 
   const [homeScoreBets, setHomeScoreBets] = useState<{ [key: number]: number | undefined }>(() => {
     const initialBets: { [key: number]: number | undefined } = {};
@@ -33,9 +34,9 @@ const MatchClient = ({ matches }: Props) => {
   });
 
   const handleBetClick = async (index: number): Promise<void> => {
-    if (user.userId) {
+    if (user) {
       const tipp: Tipp = {
-        userId: user.userId,
+        userId: user.id,
         matchID: matches[index].matchID,
         tipp: `${homeScoreBets[index]}:${awayScoreBets[index]}`,
         wasAdded: false,

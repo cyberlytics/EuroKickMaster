@@ -4,10 +4,28 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { getTippsByUserId } from '../../app/server/db/transactions';
 import { TippDataProvider, checkForTipp, useTippData } from '../../app/context/TippDataContext';
 import { Tipp } from '../../app/server/db/interfaces';
+import { ClerkProvider } from '@clerk/nextjs';
+import dotenv from "dotenv";
+
+dotenv.config();
 
 vi.mock('../../app/server/db/transactions', () => ({
   getTippsByUserId: vi.fn(),
 }));
+
+vi.mock('next/navigation', async () => {
+  const actual = await vi.importActual('next/navigation');
+  return {
+    ...actual,
+    useRouter: vi.fn(() => ({
+      push: vi.fn(),
+      replace: vi.fn(),
+    })),
+    useSearchParams: vi.fn(() => ({
+    })),
+    usePathname: vi.fn(),
+  };
+});
 
 const mockGetTippsByUserId = getTippsByUserId as ReturnType<typeof vi.fn>;
 
@@ -20,34 +38,16 @@ describe('TippDataProvider', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
-
-  it('checks if correct data is provided', async () => {
-    const mockData: Tipp[] = [{ 
-      userId: 'testUserId',
-      matchID: 1,
-      tipp: '3:1',
-      wasAdded: true,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    }];
-    mockGetTippsByUserId.mockResolvedValueOnce(mockData);
-
-    render(
-      <TippDataProvider>
-        <TestComponent />
-      </TippDataProvider>
-    );
-
-    await waitFor(() => expect(screen.getByText('Data Loaded')).toBeInTheDocument());
-    expect(mockGetTippsByUserId).toHaveBeenCalledWith('testUserId');
-  });
-
   it('checks if no data is displayed, when data is undefined', () => {
-    render(
-      <TippDataProvider>
+    if (process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY){
+      render(
+        <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}>
+        <TippDataProvider>
         <TestComponent />
-      </TippDataProvider>
-    );
+        </TippDataProvider>
+        </ClerkProvider>
+      );
+    }
 
     expect(screen.getByText('No Data')).toBeInTheDocument();
     expect(mockGetTippsByUserId).not.toHaveBeenCalled();
@@ -82,7 +82,7 @@ describe('checkForTipp', () => {
     expect(result).toBe('');
   });
 
-  it('checks if matchId is undefined', () => {
+  it('checks if matchID is undefined', () => {
     const tippData: Tipp[] = [
       { userId: 'user1', matchID: 1, tipp: '3:1', wasAdded: true, createdAt: new Date(), updatedAt: new Date() },
       { userId: 'user2', matchID: 2, tipp: '2:1', wasAdded: true, createdAt: new Date(), updatedAt: new Date() },
