@@ -26,7 +26,7 @@ interface KOMatchProps {
 const KOMatch = (props: KOMatchProps) => {
   const { user } = useUser();
   const tippData = useTippData();
-  const isBetDisabled = props.homeTeam === "noch offen" || props.awayTeam === "noch offen" || Date.now() > props.date.getTime();
+  const isBetDisabled = props.homeTeam === "noch offen" || props.awayTeam === "noch offen" || Date.now() > new Date(props.date).getTime();
   const [homeScoreBet, setHomeScoreBet] = useState<number | undefined>(
     Number(checkForTipp(tippData, props.matchID)?.split(':')[0]?.trim()) || undefined
   );

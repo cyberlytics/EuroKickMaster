@@ -5,7 +5,7 @@ import DefaultButton from "../components/DefaultButton";
 import GroupMatchday from "./GroupMatchday";
 import { TippDataProvider } from "../context/TippDataContext";
 
-interface Props {
+interface GroupProps {
   groupName: string;
   groupTeams: {
     name: string;
@@ -26,7 +26,8 @@ interface Props {
             team2: number;
           };
         }
-      | { matchID: number;
+      | {
+          matchID: number;
           team1: string;
           team2: string;
           date: string;
@@ -38,10 +39,7 @@ interface Props {
   }[];
 }
 
-const Group = ({ groupName, groupTeams, matchdaysGroup }: Props) => {
-  console.log("groupName", groupName);
-  console.log("groupTeams", groupTeams);
-  console.log("matchdaysGroup", matchdaysGroup);
+const Group = ({ groupName, groupTeams, matchdaysGroup }: GroupProps) => {
   const handleShowDetails = () => {
     if (matchdayvisible) {
       setButtonText("Mehr Anzeigen");

@@ -8,19 +8,18 @@ import { checkForTipp, useTippData } from "../context/TippDataContext";
 import BetButton from "../components/BetButton";
 import { useUser } from "@clerk/nextjs";
 
-
-interface Props {
+interface MatchesProps {
   matches: MatchProps[];
 }
 
-const MatchClient = ({ matches }: Props) => {
+const MatchClient = ({ matches }: MatchesProps) => {
   const tippData = useTippData();
   const { user } = useUser();
 
   const [homeScoreBets, setHomeScoreBets] = useState<{ [key: number]: number | undefined }>(() => {
     const initialBets: { [key: number]: number | undefined } = {};
     matches.forEach((match, index) => {
-      initialBets[index] = Number(checkForTipp(tippData, match.matchID)?.split(':')[0]?.trim()) || undefined;
+      initialBets[index] = Number(checkForTipp(tippData, match.matchID)?.split(":")[0]?.trim()) || undefined;
     });
     return initialBets;
   });
@@ -28,7 +27,7 @@ const MatchClient = ({ matches }: Props) => {
   const [awayScoreBets, setAwayScoreBets] = useState<{ [key: number]: number | undefined }>(() => {
     const initialBets: { [key: number]: number | undefined } = {};
     matches.forEach((match, index) => {
-      initialBets[index] = Number(checkForTipp(tippData, match.matchID)?.split(':')[1]?.trim()) || undefined;
+      initialBets[index] = Number(checkForTipp(tippData, match.matchID)?.split(":")[1]?.trim()) || undefined;
     });
     return initialBets;
   });
@@ -81,8 +80,7 @@ const MatchClient = ({ matches }: Props) => {
       {matches.map((match, index) => (
         <Box
           key={index}
-          sx={{ marginTop: 2, borderTop: index !== 0 ? "1px solid #ccc" : "none", paddingTop: index !== 0 ? 2 : 0 }}
-        >
+          sx={{ marginTop: 2, borderTop: index !== 0 ? "1px solid #ccc" : "none", paddingTop: index !== 0 ? 2 : 0 }}>
           <Grid container alignItems="center" justifyContent="space-between">
             <Grid item xs={3} textAlign="center">
               <Typography variant="h6">{match.team1}</Typography>
@@ -94,7 +92,9 @@ const MatchClient = ({ matches }: Props) => {
               <Typography variant="h6">{match.team2}</Typography>
             </Grid>
             <Grid item xs={2} textAlign="center">
-              <Typography variant="body2">{match.date} {match.time}</Typography>
+              <Typography variant="body2">
+                {match.date} {match.time}
+              </Typography>
             </Grid>
             {isBetAllowed(match) && (
               <Grid container item xs={12} alignItems="center" justifyContent="center" sx={{ marginTop: 1 }}>
@@ -103,7 +103,7 @@ const MatchClient = ({ matches }: Props) => {
                     variant="outlined"
                     size="small"
                     type="number"
-                    defaultValue={checkForTipp(tippData, match.matchID)?.split(':')[0]?.trim() || ''}
+                    defaultValue={checkForTipp(tippData, match.matchID)?.split(":")[0]?.trim() || ""}
                     onChange={(e) => handleHomeScoreChange(index, Number(e.target.value))}
                     inputProps={{ style: { textAlign: "center" }, min: 0 }}
                     fullWidth
@@ -127,7 +127,7 @@ const MatchClient = ({ matches }: Props) => {
                     variant="outlined"
                     size="small"
                     type="number"
-                    defaultValue={checkForTipp(tippData, match.matchID)?.split(':')[1]?.trim() || ''}
+                    defaultValue={checkForTipp(tippData, match.matchID)?.split(":")[1]?.trim() || ""}
                     onChange={(e) => handleAwayScoreChange(index, Number(e.target.value))}
                     inputProps={{ style: { textAlign: "center" }, min: 0 }}
                     fullWidth
