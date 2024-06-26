@@ -3,7 +3,6 @@ import { sql } from "@vercel/postgres";
 import {
   integer,
   pgTable,
-  primaryKey,
   serial,
   text,
   timestamp,

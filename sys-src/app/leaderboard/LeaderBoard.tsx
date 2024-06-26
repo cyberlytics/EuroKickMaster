@@ -8,32 +8,23 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { Player } from '../server/db/interfaces';
-import { getAllPlayers } from '../server/db/transactions';
 import { CircularProgress } from '@mui/material';
 
-export default function LeaderboardTable() {
+interface LeaderboardTableProps {
+  players: Player[];
+  loading: boolean;
+}
 
-  const [loading, setLoading] = React.useState(true); 
-  const [sortedRows, setSortedRows] = React.useState<Player[]>([]);
+const getSortedPlayers = (players: Player[]): Player[] => {
+  if (!players) {
+    return [];
+  } else {
+    return players.sort((player1, player2) => player2.points - player1.points);
+  }
+};
 
-  React.useEffect(() => {
-    const fetchAndSortPlayers = async () => {
-      const players = await getAllPlayers();
-      const sortedPlayers = getSortedPlayers(players);
-      setSortedRows(sortedPlayers);
-      setLoading(false); 
-    };
-
-    fetchAndSortPlayers();
-  }, []);
-
-  const getSortedPlayers = (players: Player[]): Player[] => {
-    if (!players) {
-      return [];
-    } else {
-      return players.sort((player1, player2) => player2.points - player1.points);
-    }
-  };
+const LeaderboardTable = ({ players, loading }: LeaderboardTableProps) => {
+  const sortedRows = getSortedPlayers(players);
 
   return (
     <TableContainer style={{ maxWidth: '30%', margin: '0 auto' }} component={Paper}>
@@ -72,3 +63,5 @@ export default function LeaderboardTable() {
     </TableContainer>
   );
 }
+
+export default LeaderboardTable;

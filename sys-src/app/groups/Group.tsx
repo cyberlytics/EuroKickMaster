@@ -1,12 +1,11 @@
 "use client";
-import { Card } from "@mui/material";
 import React, { useState } from "react";
 import GroupRanking from "./GroupRanking";
 import DefaultButton from "../components/DefaultButton";
 import GroupMatchday from "./GroupMatchday";
 import { TippDataProvider } from "../context/TippDataContext";
 
-interface Props {
+interface GroupProps {
   groupName: string;
   groupTeams: {
     name: string;
@@ -15,7 +14,6 @@ interface Props {
   }[];
   matchdaysGroup: {
     matchday: number;
-    group: string;
     matches: (
       | {
           matchID: number;
@@ -28,7 +26,8 @@ interface Props {
             team2: number;
           };
         }
-      | { matchID: number;
+      | {
+          matchID: number;
           team1: string;
           team2: string;
           date: string;
@@ -40,7 +39,7 @@ interface Props {
   }[];
 }
 
-const Group = ({ groupName, groupTeams, matchdaysGroup }: Props) => {
+const Group = ({ groupName, groupTeams, matchdaysGroup }: GroupProps) => {
   const handleShowDetails = () => {
     if (matchdayvisible) {
       setButtonText("Mehr Anzeigen");
@@ -62,7 +61,7 @@ const Group = ({ groupName, groupTeams, matchdaysGroup }: Props) => {
             <GroupMatchday key={index} {...matchday} />
           </div>
         ))}
-      </TippDataProvider>
+    </TippDataProvider>
   );
 };
 
