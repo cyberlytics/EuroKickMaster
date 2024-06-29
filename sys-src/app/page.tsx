@@ -8,6 +8,7 @@ import Link from 'next/link';
 export default function Home() {
   useCheckIfUserCreated();
 
+
   return (
     <ThemeProvider theme={theme}>
       <MatchDataProvider>

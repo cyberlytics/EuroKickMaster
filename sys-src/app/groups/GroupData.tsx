@@ -67,20 +67,20 @@ interface GroupMapping {
   [key: string]: string[];
 }
 
-type TransformedMatch = {
+interface TransformedMatch {
+  matchID: number;
   team1: string;
   team2: string;
   date: string;
   time: string;
   scoreTeam1?: number;
   scoreTeam2?: number;
-  matchId: number;
-};
+}
 
-type TransformedData = {
+interface TransformedData {
   matchday: number;
   matches: TransformedMatch[];
-};
+}
 interface TeamStats {
   name: string;
   points: number;
@@ -111,17 +111,15 @@ const groupMatches: Record<string, any[]> = {
 const GroupData = () => {
   const context = useContext(MatchDataContext);
   if (!context) {
-    return <div>Lade Spiele...</div>;
+    return <div data-testid="groupdata-component">Lade Spiele...</div>;
   }
-  console.log("context", context);
   const { matchData, checkForUpdate } = context;
 
   if (!matchData) {
-    return <div>Lade Spiele...</div>;
+    return <div data-testid="groupdata-component">Lade Spiele...</div>;
   }
 
-  console.log("matchData", matchData);
-  // check for match update from round of 16 - final
+  // check for match update from matchday 1 - matchday 3
   checkForUpdate(1);
   checkForUpdate(2);
   checkForUpdate(3);
@@ -165,7 +163,7 @@ const GroupData = () => {
     F: [
       { name: "Türkei", points: 0, goalDifference: 0 },
       { name: "Georgien", points: 0, goalDifference: 0 },
-      { name: "Protugal", points: 0, goalDifference: 0 },
+      { name: "Portugal", points: 0, goalDifference: 0 },
       { name: "Tschechien", points: 0, goalDifference: 0 },
     ],
   };
@@ -175,7 +173,7 @@ const GroupData = () => {
     const groupedData: { [key: number]: TransformedData } = {};
 
     data.forEach((match) => {
-      const { matchday, matchDateTime, team1, team2, matchResults } = match;
+      const { matchID, matchday, matchDateTime, team1, team2, matchResults } = match;
 
       const date = new Date(matchDateTime).toLocaleDateString("de-DE", {
         day: "2-digit",
@@ -189,11 +187,11 @@ const GroupData = () => {
       });
 
       const transformedMatch: TransformedMatch = {
+        matchID: matchID,
         team1: team1.teamName,
         team2: team2.teamName,
         date,
         time,
-        matchId: match.matchID,
       };
 
       // Adding score if the match has ended and results are available
@@ -213,9 +211,7 @@ const GroupData = () => {
       }
 
       groupedData[matchday].matches.push(transformedMatch);
-      console.log(groupedData);
     });
-
     return Object.values(groupedData).sort((a, b) => a.matchday - b.matchday);
   };
 
@@ -246,13 +242,13 @@ const GroupData = () => {
     });
   });
   return (
-    <>
+    <div data-testid="groupdata-component" className="flex flex-col items-center justify-center">
       {Object.keys(groupMatches).map((key: string) => (
         <Card key={key} className="w-1/2 p-2 mb-4 bg-neutral-100">
           <Group groupName={key} groupTeams={groups[key]} matchdaysGroup={transformData(groupMatches[key])} />
         </Card>
       ))}
-    </>
+    </div>
   );
 };
 

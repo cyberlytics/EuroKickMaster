@@ -21,7 +21,6 @@ const KOTree = () => {
     return <div data-testid="tree-container">Lade Spiele...</div>;
   }
 
-  console.log(matchData);
   // check for match update from round of 16 - final
   checkForUpdate(4);
   checkForUpdate(5);
@@ -55,6 +54,7 @@ const KOTree = () => {
                 }}
               >
                 <KOMatch
+                  matchID={achtelfinals[7].matchID}
                   homeTeam={achtelfinals[7].team1.teamName}
                   awayTeam={achtelfinals[7].team2.teamName}
                   actualScoreHome={
@@ -80,6 +80,7 @@ const KOTree = () => {
                 }}
               >
                 <KOMatch
+                  matchID={achtelfinals[6].matchID}
                   homeTeam={achtelfinals[6].team1.teamName}
                   awayTeam={achtelfinals[6].team2.teamName}
                   actualScoreHome={
@@ -105,6 +106,7 @@ const KOTree = () => {
                 }}
               >
                 <KOMatch
+                  matchID={achtelfinals[2].matchID}
                   homeTeam={achtelfinals[2].team1.teamName}
                   awayTeam={achtelfinals[2].team2.teamName}
                   actualScoreHome={
@@ -130,6 +132,7 @@ const KOTree = () => {
                 }}
               >
                 <KOMatch
+                  matchID={achtelfinals[0].matchID}
                   homeTeam={achtelfinals[0].team1.teamName}
                   awayTeam={achtelfinals[0].team2.teamName}
                   actualScoreHome={
@@ -162,6 +165,7 @@ const KOTree = () => {
               }}
             >
               <KOMatch
+                matchID={viertlfinals[3].matchID}
                 homeTeam={viertlfinals[3].team1.teamName}
                 awayTeam={viertlfinals[3].team2.teamName}
                 actualScoreHome={
@@ -187,19 +191,20 @@ const KOTree = () => {
               }}
             >
               <KOMatch
-                homeTeam={viertlfinals[2].team1.teamName}
-                awayTeam={viertlfinals[2].team2.teamName}
+                matchID={viertlfinals[1].matchID}
+                homeTeam={viertlfinals[1].team1.teamName}
+                awayTeam={viertlfinals[1].team2.teamName}
                 actualScoreHome={
-                  viertlfinals[2].matchIsFinished
-                    ? viertlfinals[2].matchResults[0].pointsTeam1
+                  viertlfinals[1].matchIsFinished
+                    ? viertlfinals[1].matchResults[0].pointsTeam1
                     : undefined
                 }
                 actualScoreAway={
-                  viertlfinals[2].matchIsFinished
-                    ? viertlfinals[2].matchResults[0].pointsTeam2
+                  viertlfinals[1].matchIsFinished
+                    ? viertlfinals[1].matchResults[0].pointsTeam2
                     : undefined
                 }
-                date={viertlfinals[2].matchDateTime}
+                date={viertlfinals[1].matchDateTime}
               />
             </Box>
           </Box>
@@ -216,6 +221,7 @@ const KOTree = () => {
               }}
             >
               <KOMatch
+                matchID={match.matchID}
                 homeTeam={match.team1.teamName}
                 awayTeam={match.team2.teamName}
                 actualScoreHome={
@@ -239,6 +245,7 @@ const KOTree = () => {
             sx={{ display: "inline-block", minWidth: "200px", marginRight: 2 }}
           >
             <KOMatch
+             matchID={finale[0].matchID}
               homeTeam={finale[0].team1.teamName}
               awayTeam={finale[0].team2.teamName}
               actualScoreHome={
@@ -268,6 +275,7 @@ const KOTree = () => {
               }}
             >
               <KOMatch
+                matchID={match.matchID}
                 homeTeam={match.team1.teamName}
                 awayTeam={match.team2.teamName}
                 actualScoreHome={
@@ -300,6 +308,7 @@ const KOTree = () => {
               }}
             >
               <KOMatch
+                matchID={viertlfinals[1].matchID}
                 homeTeam={viertlfinals[1].team1.teamName}
                 awayTeam={viertlfinals[1].team2.teamName}
                 actualScoreHome={
@@ -325,6 +334,7 @@ const KOTree = () => {
               }}
             >
               <KOMatch
+                matchID={viertlfinals[0].matchID}
                 homeTeam={viertlfinals[0].team1.teamName}
                 awayTeam={viertlfinals[0].team2.teamName}
                 actualScoreHome={
@@ -355,6 +365,7 @@ const KOTree = () => {
                 }}
               >
                 <KOMatch
+                  matchID={achtelfinals[5].matchID}
                   homeTeam={achtelfinals[5].team1.teamName}
                   awayTeam={achtelfinals[5].team2.teamName}
                   actualScoreHome={
@@ -380,6 +391,7 @@ const KOTree = () => {
                 }}
               >
                 <KOMatch
+                    matchID={achtelfinals[4].matchID}
                   homeTeam={achtelfinals[4].team1.teamName}
                   awayTeam={achtelfinals[4].team2.teamName}
                   actualScoreHome={
@@ -405,6 +417,7 @@ const KOTree = () => {
                 }}
               >
                 <KOMatch
+                    matchID={achtelfinals[3].matchID}
                   homeTeam={achtelfinals[3].team1.teamName}
                   awayTeam={achtelfinals[3].team2.teamName}
                   actualScoreHome={
@@ -430,6 +443,7 @@ const KOTree = () => {
                 }}
               >
                 <KOMatch
+                  matchID={achtelfinals[1].matchID}
                   homeTeam={achtelfinals[1].team1.teamName}
                   awayTeam={achtelfinals[1].team2.teamName}
                   actualScoreHome={

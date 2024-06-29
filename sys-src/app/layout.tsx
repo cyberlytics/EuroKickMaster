@@ -9,7 +9,7 @@ import './styles/globals.css';
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Link from 'next/link';
-import {dark} from "@clerk/themes";
+import { dark } from "@clerk/themes";
 import { MatchDataProvider } from './context/MatchDataContext';
 
 const inter = Inter({ subsets: ["latin"] });
@@ -29,30 +29,30 @@ export default function RootLayout({
       <body className={inter.className} style={{ margin: 0, padding: 0, position: 'relative' }}>
         <ClerkProvider appearance={{ baseTheme: dark }}>
           <MatchDataProvider>
-          <nav style={{ position: 'fixed', top: 0, left: 0, width: '100%', backgroundColor: '#333', padding: '1em 0', textAlign: 'center', zIndex: 10 }}>
-            <ul style={{ listStyle: 'none', display: 'flex', justifyContent: 'center', gap: '1em', margin: 0, padding: 0 }}>
-              <li>
-                <Link href="/kotree">Turnierbaum</Link>
-              </li>
-              <li>
-                <Link href="/groups">Gruppenphase</Link>
-              </li>
-              <li>
-                <Link href="/leaderboard">Rangliste</Link>
-              </li>
-            </ul>
-          </nav>
-          <header style={{ position: 'fixed', top: 0, right: 0, padding: '1em' }}>
-            <SignedOut>
-              <SignInButton />
-            </SignedOut>
-            <SignedIn>
-              <UserButton />
-            </SignedIn>
-          </header>
-          <main style={{ paddingTop: '5em' }}>
-            {children}
-          </main>
+            <nav style={{ position: 'fixed', top: 0, left: 0, width: '100%', backgroundColor: '#333', padding: '1em 0', textAlign: 'center', zIndex: 10 }}>
+              <ul style={{ listStyle: 'none', display: 'flex', justifyContent: 'center', gap: '1em', margin: 0, padding: 0 }}>
+                <li>
+                  <Link href="/groups">Gruppenphase</Link>
+                </li>
+                <li>
+                  <Link href="/kotree">Turnierbaum</Link>
+                </li>
+                <li>
+                  <Link href="/leaderboard">Rangliste</Link>
+                </li>
+              </ul>
+            </nav>
+            <header style={{ position: 'fixed', top: 0, right: 0, padding: '1em' , zIndex:11 }}>
+              <SignedOut>
+                <SignInButton />
+              </SignedOut>
+              <SignedIn>
+                <UserButton />
+              </SignedIn>
+            </header>
+            <main style={{ paddingTop: '5em' }}>
+              {children}
+            </main>
           </MatchDataProvider>
         </ClerkProvider>
       </body>
