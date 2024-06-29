@@ -2,17 +2,26 @@
 
 import React, { createContext, ReactNode, useEffect, useState } from "react";
 
+/**
+ * Props interface for MatchDataContext.
+ */
 interface MatchDataContextProps {
   matchData: any[] | null;
   checkForUpdate: (matchday: number) => void;
 }
 
+/**
+ * Context object for match data management.
+ */
 const MatchDataContext = createContext<MatchDataContextProps | null>(null);
 
 const OPENLIGADB_EM_URL = "https://api.openligadb.de/getmatchdata/em/2024";
 const OPENLIGADB_LASTCHANGED_URL =
   "https://api.openligadb.de/getlastchangedate/em/2024";
 
+/**
+ * Provider component to manage and provide match data through context.
+ */
 export const MatchDataProvider = ({ children }: { children: ReactNode }) => {
   const [matchData, setMatchData] = useState<any[] | null>(null);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
@@ -22,6 +31,11 @@ export const MatchDataProvider = ({ children }: { children: ReactNode }) => {
     setLastUpdated(new Date());
   }, []);
 
+  /**
+   * Checks if new data for a given matchday is available.
+   * If yes, it will refetch the matchdata and update the matchData state.
+   * @param matchday - The matchday to check for new data.
+   */
   const checkForUpdate = (matchday: number) => {
     fetch(`${OPENLIGADB_LASTCHANGED_URL}/${matchday}`)
       .then((response) => response.json())
@@ -35,6 +49,9 @@ export const MatchDataProvider = ({ children }: { children: ReactNode }) => {
       .catch((error) => console.error("Error checking for updates:", error));
   };
 
+  /**
+   * Fetches match data from the OpenLigaDB API and sorts it into groups.
+   */
   const fetchData = () => {
     fetch(OPENLIGADB_EM_URL)
       .then((response) => {
