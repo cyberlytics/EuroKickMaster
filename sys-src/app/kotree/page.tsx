@@ -2,11 +2,12 @@
 import React from 'react'
 import TreeContainer from './TreeContainer'
 import { TippDataProvider } from '../context/TippDataContext'
+import { Typography } from '@mui/material';
 
 const TournamentTree = () => {
   return (
     <div>
-      <div>Tournament Tree</div>
+      <Typography variant="h4">KO Phase</Typography>
       <TippDataProvider>
           <TreeContainer />
       </TippDataProvider>
@@ -14,4 +15,4 @@ const TournamentTree = () => {
   )
 }
 
-export default TournamentTree
+export default TournamentTree;

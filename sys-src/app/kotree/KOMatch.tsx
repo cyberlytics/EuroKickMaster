@@ -1,18 +1,20 @@
 "use client";
 
-import { Box, Button, Grid, TextField, Typography } from "@mui/material";
+import { Box, Grid, TextField, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { insertOrUpdateTipp } from "../server/db/transactions";
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "@clerk/nextjs";
 import { Tipp } from "../server/db/interfaces";
 import { checkForTipp, useTippData } from "../context/TippDataContext";
+import BetButton from "../components/BetButton";
 
 interface KOMatchProps {
+  matchID: number;
   homeTeam?: string;
   awayTeam?: string;
   actualScoreHome?: number;
   actualScoreAway?: number;
-  date?: string;
+  date: Date;
   isFinal?: boolean;
 }
 
@@ -22,14 +24,15 @@ interface KOMatchProps {
  * @returns JSX for KOMatch.
  */
 const KOMatch = (props: KOMatchProps) => {
-  const {user}=useUser();
-  const tippData=useTippData();
+  const { user } = useUser();
+  const tippData = useTippData();
+  const isBetDisabled = props.homeTeam === "noch offen" || props.awayTeam === "noch offen" || Date.now() > new Date(props.date).getTime();
   const [homeScoreBet, setHomeScoreBet] = useState<number | undefined>(
-    Number(checkForTipp(tippData, props.homeTeam, props.awayTeam)?.split(':')[0]?.trim()) || undefined
+    Number(checkForTipp(tippData, props.matchID)?.split(':')[0]?.trim()) || undefined
   );
 
   const [awayScoreBet, setAwayScoreBet] = useState<number | undefined>(
-    Number(checkForTipp(tippData, props.homeTeam, props.awayTeam)?.split(':')[1]?.trim()) || undefined
+    Number(checkForTipp(tippData, props.matchID)?.split(':')[1]?.trim()) || undefined
   );
 
   const handleBetClick = (): Promise<void> => {
@@ -37,11 +40,11 @@ const KOMatch = (props: KOMatchProps) => {
       if (user) {
         const tipp: Tipp = {
           userId: user.id, 
-          teamOne: props.homeTeam ?? '',
-          teamTwo: props.awayTeam ?? '',
+          matchID: props.matchID,
           tipp: `${homeScoreBet}:${awayScoreBet}`,
           createdAt: new Date(), 
-          updatedAt: new Date(), 
+          updatedAt: new Date(),
+          wasAdded: false, 
         };
         insertOrUpdateTipp(tipp)
           .then(() => resolve())
@@ -52,6 +55,16 @@ const KOMatch = (props: KOMatchProps) => {
     });
   };
 
+  const formatDateTime = (date: Date) => {
+    const parsedDate = date instanceof Date ? date : new Date(date);
+
+    const day = String(parsedDate.getDate()).padStart(2, "0");
+    const month = String(parsedDate.getMonth() + 1).padStart(2, "0");
+    const hours = String(parsedDate.getHours()).padStart(2, "0");
+    const minutes = String(parsedDate.getMinutes()).padStart(2, "0");
+
+    return `${day}.${month} ${hours}:${minutes}`;
+  };
 
   return (
     <Box
@@ -83,10 +96,11 @@ const KOMatch = (props: KOMatchProps) => {
           <Grid container spacing={1} alignItems="center" mt={1}>
             <Grid item xs={6}>
               <TextField
+                disabled={isBetDisabled}
                 variant="outlined"
                 size="small"
                 type="number"
-                defaultValue={checkForTipp(tippData,props.homeTeam, props.awayTeam)?.split(':')[0]?.trim() || ''}
+                defaultValue={checkForTipp(tippData,props.matchID)?.split(':')[0]?.trim() || ''}
                 onChange={(e) => setHomeScoreBet(Number(e.target.value))}
                 inputProps={{ style: { textAlign: "center" }, min: 0 }}
                 fullWidth
@@ -106,10 +120,11 @@ const KOMatch = (props: KOMatchProps) => {
             </Grid>
             <Grid item xs={6}>
               <TextField
+                disabled={isBetDisabled}
                 variant="outlined"
                 size="small"
                 type="number"
-                defaultValue={checkForTipp(tippData,props.homeTeam, props.awayTeam)?.split(':')[1]?.trim() || ''}
+                defaultValue={checkForTipp(tippData,props.matchID)?.split(':')[1]?.trim() || ''}
                 onChange={(e) => setAwayScoreBet(Number(e.target.value))}
                 inputProps={{ style: { textAlign: "center" }, min: 0 }}
                 fullWidth
@@ -141,27 +156,11 @@ const KOMatch = (props: KOMatchProps) => {
 
         <Grid item xs={4}>
           <Typography variant="body1" textAlign="center" sx={{ fontSize: props.isFinal ? "16px" : "14px" }}>
-            {props.date ? props.date : "-"}
+            {props.date ? formatDateTime(props.date) : "-"}
           </Typography>
-          <Button
-            variant="contained"
-            color="primary"
-            size="small"
-            fullWidth
-            onClick={() => handleBetClick()}
-            sx={{
-                height: "32px",
-                minWidth: "unset",
-                padding: "0 8px",
-                marginTop: "16px",
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: "14px"
-              }}
-          >
-            Bet
-          </Button>
+          <Box sx={{mt: 2}}>
+            <BetButton isDisabled={isBetDisabled} handleBetClick={handleBetClick} />
+          </Box>
         </Grid>
       </Grid>
     </Box>

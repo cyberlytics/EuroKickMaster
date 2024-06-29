@@ -10,11 +10,15 @@
     "lint": "next lint",
     "drizzle:generate": "drizzle-kit generate:pg",
     "drizzle:push": "drizzle-kit push:pg",
-    "drizzle:seed": "node --loader esbuild-register/loader -r esbuild-register ./src/db/seed.ts"
+    "drizzle:seed": "node --loader esbuild-register/loader -r esbuild-register ./src/db/seed.ts",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "coverage": "vitest --ui --coverage.enabled=true"
   },
   "dependencies": {
     "@clerk/clerk-react": "^5.2.4",
-    "@clerk/nextjs": "^5.1.4",
+    "@clerk/clerk-sdk-node": "^5.0.12",
+    "@clerk/nextjs": "^5.1.6",
     "@clerk/themes": "^2.1.9",
     "@emotion/cache": "^11.11.0",
     "@emotion/react": "^11.11.4",
@@ -24,7 +28,6 @@
     "@mui/material-nextjs": "^5.15.11",
     "@next/env": "^14.2.3",
     "@vercel/postgres": "^0.8.0",
-    "dotenv": "^16.4.5",
     "drizzle-orm": "^0.31.1",
     "flag": "^5.0.1",
     "latest": "^0.2.0",
@@ -38,17 +41,28 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^8.4.1",
+    "@testing-library/jest-dom": "^6.4.6",
+    "@testing-library/react": "^14.2.0",
+    "@testing-library/user-event": "^14.5.2",
     "@types/node": "^20",
     "@types/pg": "^8.11.6",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^4.2.1",
+    "@vitest/coverage-v8": "^1.6.0",
+    "@vitest/ui": "^1.6.0",
     "daisyui": "^4.11.1",
+    "dotenv": "^16.4.5",
+    "dotenv-expand": "^11.0.6",
     "drizzle-kit": "^0.22.7",
     "esbuild-register": "^3.5.0",
     "eslint": "^8",
     "eslint-config-next": "14.2.3",
+    "jsdom": "^24.0.0",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^5.0.8",
+    "vitest": "^1.6.0"
   }
 }

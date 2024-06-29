@@ -8,45 +8,36 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { Player } from '../server/db/interfaces';
-import { getAllPlayers } from '../server/db/transactions';
 import { CircularProgress } from '@mui/material';
 
-export default function LeaderboardTable() {
+interface LeaderboardTableProps {
+  players: Player[];
+  loading: boolean;
+}
 
-  const [loading, setLoading] = React.useState(true); 
-  const [sortedRows, setSortedRows] = React.useState<Player[]>([]);
+const getSortedPlayers = (players: Player[]): Player[] => {
+  if (!players) {
+    return [];
+  } else {
+    return players.sort((player1, player2) => player2.points - player1.points);
+  }
+};
 
-  React.useEffect(() => {
-    const fetchAndSortPlayers = async () => {
-      const players = await getAllPlayers();
-      const sortedPlayers = getSortedPlayers(players);
-      setSortedRows(sortedPlayers);
-      setLoading(false); 
-    };
-
-    fetchAndSortPlayers();
-  }, []);
-
-  const getSortedPlayers = (players: Player[]): Player[] => {
-    if (!players) {
-      return [];
-    } else {
-      return players.sort((player1, player2) => player2.points - player1.points);
-    }
-  };
+const LeaderboardTable = ({ players, loading }: LeaderboardTableProps) => {
+  const sortedRows = getSortedPlayers(players);
 
   return (
-    <TableContainer style={{maxWidth: "fit-content"}} component={Paper}>
-      <Table sx={{ maxWidth: "fit-content"}} >
+    <TableContainer style={{ maxWidth: '30%', margin: '0 auto' }} component={Paper}>
+      <Table style={{ maxWidth: "100%", fontSize: '1.25rem' }}>
         <TableHead>
           <TableRow>
-            <TableCell align='left'>Rang</TableCell>
-            <TableCell align="left">Name</TableCell>
-            <TableCell align="left">Punkte</TableCell>
+            <TableCell align="left" style={{ fontSize: '1.25rem', width:'10%' }}>Rang</TableCell>
+            <TableCell align="left" style={{ fontSize: '1.25rem', width:'40%' }}>Name</TableCell>
+            <TableCell align="left" style={{ fontSize: '1.25rem', width:'5%' }}>Punkte</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
-        {loading ? (
+          {loading ? (
             <TableRow>
               <TableCell colSpan={3} align="center">
                 <CircularProgress />
@@ -58,15 +49,12 @@ export default function LeaderboardTable() {
             </TableRow>
           ) : (
             sortedRows.map((row, index) => (
-              <TableRow
-                key={row.userId}
-                sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-              >
-                <TableCell component="th" scope="row">
-                  {index+1+'.'}
+              <TableRow key={row.userId} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                <TableCell component="th" scope="row" style={{ fontSize: '1.25rem' }}>
+                  {index + 1 + '.'}
                 </TableCell>
-                <TableCell align="left">{row.name}</TableCell>
-                <TableCell align="left">{row.points}</TableCell>
+                <TableCell align="left" style={{ fontSize: '1.25rem' }}>{row.name}</TableCell>
+                <TableCell align="left" style={{ fontSize: '1.25rem' }}>{row.points}</TableCell>
               </TableRow>
             ))
           )}
@@ -75,3 +63,5 @@ export default function LeaderboardTable() {
     </TableContainer>
   );
 }
+
+export default LeaderboardTable;

@@ -3,6 +3,7 @@ import { Card, CardContent, Typography } from "@mui/material";
 import MatchClient from "./MatchClient";
 
 export interface MatchProps {
+  matchID: number;
   team1: string;
   team2: string;
   date: string;
