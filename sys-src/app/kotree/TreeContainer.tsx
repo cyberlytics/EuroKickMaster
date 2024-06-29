@@ -12,16 +12,15 @@ import { MatchDataContext } from "../context/MatchDataContext";
 const KOTree = () => {
   const context = useContext(MatchDataContext);
   if (!context) {
-    return <div>Lade Spiele...</div>;
+    return <div data-testid="tree-container">Lade Spiele...</div>;
   }
 
   const { matchData, checkForUpdate } = context;
 
   if (!matchData) {
-    return <div>Lade Spiele...</div>;
+    return <div data-testid="tree-container">Lade Spiele...</div>;
   }
 
-  console.log(matchData);
   // check for match update from round of 16 - final
   checkForUpdate(4);
   checkForUpdate(5);
@@ -34,7 +33,7 @@ const KOTree = () => {
   const finale = matchData[6];
 
   return (
-    <Box sx={{ padding: 2 }}>
+    <Box data-testid="tree-container" sx={{ padding: 2 }}>
       <Grid
         container
         direction="column"

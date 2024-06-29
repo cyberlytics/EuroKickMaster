@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Button, Grid, TextField, Typography } from "@mui/material";
+import { Box, Grid, TextField, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { insertOrUpdateTipp } from "../server/db/transactions";
 import { useUser } from "@clerk/nextjs";
@@ -158,7 +158,9 @@ const KOMatch = (props: KOMatchProps) => {
           <Typography variant="body1" textAlign="center" sx={{ fontSize: props.isFinal ? "16px" : "14px" }}>
             {props.date ? formatDateTime(props.date) : "-"}
           </Typography>
-          <BetButton handleBetClick={handleBetClick} />
+          <Box sx={{mt: 2}}>
+            <BetButton isDisabled={isBetDisabled} handleBetClick={handleBetClick} />
+          </Box>
         </Grid>
       </Grid>
     </Box>
