@@ -3,8 +3,10 @@ import { Player } from "../server/db/interfaces";
 import { getPlayerByUserId, insertPlayer } from "../server/db/transactions";
 import { useUser } from "@clerk/nextjs";
 
-
-
+/**
+ * Checks if user already exists in database and creates the user if not.
+ * Keeps database and clerk users in sync.
+ */
 const useCheckIfUserCreated = () => {
  const { user } = useUser();
   useEffect(() => {
@@ -20,6 +22,7 @@ const useCheckIfUserCreated = () => {
             createdAt: new Date(),
             updatedAt: new Date(),
           };
+          // inserts new player.
             await insertPlayer(newPlayer);      
         }
       }

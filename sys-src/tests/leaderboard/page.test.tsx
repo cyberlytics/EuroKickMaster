@@ -4,6 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import Leaderboard from '../../app/leaderboard/page';
 import { ClerkProvider } from '@clerk/nextjs';
 
+// mock router
 vi.mock('next/navigation', async () => {
   const actual = await vi.importActual('next/navigation');
   return {

@@ -2,8 +2,6 @@
 import { describe, it, expect } from 'vitest';
 import { getAllPlayers, getAllPlayersWithTipps, getPlayerByUserId, getTippsByUserId } from "../../app/server/db/transactions";
 
-
-
 describe('Database Functions', () => {
   it('checks if players with tipps are fetched', async () => {
     const playersWithTipps = await getAllPlayersWithTipps();

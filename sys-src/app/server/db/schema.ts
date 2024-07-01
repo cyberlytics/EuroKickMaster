@@ -13,6 +13,7 @@ import {
 
 export const db = drizzle(sql);
 
+// creates the Players table
 export const PlayerTable = pgTable(
   'Players',
   {
@@ -32,6 +33,7 @@ export const PlayerTable = pgTable(
   },
 );
 
+// creates the Tipps table
 export const TippTable = pgTable(
   'Tipps',
   {

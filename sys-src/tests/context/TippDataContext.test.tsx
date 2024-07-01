@@ -13,6 +13,7 @@ vi.mock('../../app/server/db/transactions', () => ({
   getTippsByUserId: vi.fn(),
 }));
 
+// a mock router
 vi.mock('next/navigation', async () => {
   const actual = await vi.importActual('next/navigation');
   return {
@@ -27,8 +28,10 @@ vi.mock('next/navigation', async () => {
   };
 });
 
+// mocked getTippsByuserId
 const mockGetTippsByUserId = getTippsByUserId as ReturnType<typeof vi.fn>;
 
+// Test Component
 const TestComponent = () => {
   const tippData = useTippData();
   return <div>{tippData ? 'Data Loaded' : 'No Data'}</div>;
@@ -38,6 +41,7 @@ describe('TippDataProvider', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
+
   it('checks if no data is displayed, when data is undefined', () => {
     if (process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY){
       render(

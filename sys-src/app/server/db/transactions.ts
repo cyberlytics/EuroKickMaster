@@ -5,7 +5,10 @@ import { PlayerTable, TippTable, db } from './schema';
 import { and, eq } from 'drizzle-orm';
 
 
-
+/**
+ * Returns all Players in the databse.
+ * @returns The list of players.
+ */
 export async function getAllPlayers(): Promise<Player[]> {
   try {
     const result = await db.select().from(PlayerTable);
@@ -15,22 +18,31 @@ export async function getAllPlayers(): Promise<Player[]> {
     throw new Error("Failed to fetch players from database");
   }
 }
-/*
-export async function getAllPlayers(): Promise<Player[]> {
-  const result = await db.select().from(PlayerTable);
-  return result;
-}*/
 
+/**
+ * Returns all tipps from a certain user.
+ * @param id The id of the user.
+ * @returns The tipps of that user.
+ */
 export async function getTippsByUserId(id: string): Promise<Tipp[]> {
   const result = await db.select().from(TippTable).where(eq(TippTable.userId, id));
   return result;
 }
 
+/**
+ * Returns a certain Player from the database 
+ * @param id The id of the user.
+ * @returns The user.
+ */
 export async function getPlayerByUserId(id: string): Promise<Player> {
   const result = await db.select().from(PlayerTable).where(eq(PlayerTable.userId, id));
   return result[0];
 }
 
+/**
+ * Inserts a new player into the database.
+ * @param player The new player.
+ */
 export async function insertPlayer(player: Player): Promise<void> {
   try {
     await db.insert(PlayerTable).values(player);
@@ -43,14 +55,20 @@ export async function insertPlayer(player: Player): Promise<void> {
   }
 }
 
-
+/**
+ * Deletes a player from the database.
+ * @param player The player to delete.
+ */
 export async function deletePlayer(player: Player): Promise<void> {
   await db.delete(PlayerTable).where(
     eq(PlayerTable.userId, player.userId),
   );
 }
 
-
+/**
+ * Inserts a new Tipp or updates an existing tipp
+ * @param tipp The new tipp.
+ */
 export async function insertOrUpdateTipp(tipp: Tipp): Promise<void> {
     const existingTipp = await db.select().from(TippTable)
       .where(and(
@@ -67,6 +85,11 @@ export async function insertOrUpdateTipp(tipp: Tipp): Promise<void> {
   }
 }
 
+/**
+ * Updates the points of the player.
+ * @param playerId The id of the player.
+ * @param newPoints The new points of the player.
+ */
 export async function updatePlayerPoints(playerId: string, newPoints: number): Promise<void> {
   try {
     await db.update(PlayerTable).set({ points: newPoints }).where(eq(PlayerTable.userId, playerId));
@@ -76,6 +99,11 @@ export async function updatePlayerPoints(playerId: string, newPoints: number): P
   }
 }
 
+/**
+ * Marks tipp which points were already added to the player points.
+ * @param userId The id of the player.
+ * @param matchID The id of the match.
+ */
 export async function updateTippWasAdded(userId: string, matchID: number): Promise<void> {
   try {
     await db.update(TippTable)
@@ -87,6 +115,10 @@ export async function updateTippWasAdded(userId: string, matchID: number): Promi
   }
 }
 
+/**
+ * Returns all Players with existing tipps.
+ * @returns The list of players.
+ */
 export async function getAllPlayersWithTipps(): Promise<{ player: Player, tipps: Tipp[] }[]> {
   try {
       const allPlayers: Player[] = await getAllPlayers();
