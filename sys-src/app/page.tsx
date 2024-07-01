@@ -10,7 +10,7 @@ export default function Home() {
 
 
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={theme} >
       <MatchDataProvider>
         <main style={{ padding: '1em', textAlign: 'center' }}>
           <h1 style={{ fontSize: '2.5em', marginBottom: '0.5em' }}>Euro Kick Master</h1>
