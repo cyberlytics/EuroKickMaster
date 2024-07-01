@@ -32,8 +32,6 @@ const KOTree = () => {
   const halbfinals = matchData[5];
   const finale = matchData[6];
 
-  console.log(achtelfinals);
-
   return (
     <Box data-testid="tree-container" sx={{ padding: 2 }}>
       <Grid
