@@ -4,6 +4,7 @@ import LeaderboardTable from '../../app/leaderboard/LeaderBoard';
 import { describe, it, expect, beforeEach } from 'vitest';
 import '@testing-library/jest-dom/vitest';
 
+// test data
 const players: Player[] = [
   { userId: 'x1', name: 'Flo Wirtz', email: 'flo@test.com', points: 12, createdAt: new Date(), updatedAt: new Date() },
   { userId: 'x2', name: 'Thomas Müller', email: 'thomas@test.com', points: 17, createdAt: new Date(), updatedAt: new Date() },

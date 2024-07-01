@@ -7,10 +7,11 @@ import { Player } from '../server/db/interfaces';
 import { getAllPlayers } from '../server/db/transactions';
 
 const Leaderboard = () => {
-
+  // sets the state up
   const [loading, setLoading] = useState(true); 
   const [players, setPlayers] = useState<Player[]>([]);
 
+  // fetches the players
   useEffect(() => {
     const fetchAndSetPlayers = async () => {
       const playersData = await getAllPlayers();
