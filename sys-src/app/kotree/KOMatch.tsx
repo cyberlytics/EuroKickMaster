@@ -159,7 +159,7 @@ const KOMatch = (props: KOMatchProps) => {
             {props.date ? formatDateTime(props.date) : "-"}
           </Typography>
           <Box sx={{mt: 2}}>
-            <BetButton isDisabled={isBetDisabled} handleBetClick={handleBetClick} />
+            <BetButton index={0} isDisabled={isBetDisabled} handleBetClick={handleBetClick} />
           </Box>
         </Grid>
       </Grid>

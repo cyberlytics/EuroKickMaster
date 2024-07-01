@@ -7,7 +7,7 @@ import { Typography } from '@mui/material';
 const TournamentTree = () => {
   return (
     <div>
-      <Typography variant="h4">KO Phase</Typography>
+      <Typography variant="h4" align="center" sx={{ marginBottom: "30px" }}>KO Phase</Typography>
       <TippDataProvider>
           <TreeContainer />
       </TippDataProvider>
