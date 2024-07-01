@@ -12,6 +12,11 @@ interface MatchesProps {
   matches: MatchProps[];
 }
 
+/**
+ * MatchClient component to display matches and handle betting.
+ * @param matches - The MatchClient props for filling the Match with teams, scores and other data.
+ * @returns JSX for MatchClient.
+ */
 const MatchClient = ({ matches }: MatchesProps) => {
   const tippData = useTippData();
   const { user } = useUser();
@@ -64,7 +69,9 @@ const MatchClient = ({ matches }: MatchesProps) => {
     if (match.scoreTeam1 === undefined) return "- : -";
     return `${match.scoreTeam1} : ${match.scoreTeam2}`;
   };
-
+  /**
+   * only allow bets when game didn't start yet
+   */
   const isBetAllowed = (match: MatchProps): boolean => {
     const [day, month, year] = match.date.split(".");
     const formattedDate = `${year}-${month}-${day}`;

@@ -39,7 +39,17 @@ interface GroupProps {
   }[];
 }
 
+/**
+ * Group component to display group information including ranking and matchdays.
+ * @param groupName - The name of the group e.g. 'A'.
+ * @param groupTeams - All teams of the group with their points and goal difference for the ranking.
+ * @param matchdaysGroup - All matchdays of the group.
+ * @returns JSX for Group.
+ */
 const Group = ({ groupName, groupTeams, matchdaysGroup }: GroupProps) => {
+  /**
+   * Toggles the visibility of the matchday details.
+   */
   const handleShowDetails = () => {
     if (matchdayvisible) {
       setButtonText("Mehr Anzeigen");

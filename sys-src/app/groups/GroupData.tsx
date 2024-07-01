@@ -89,7 +89,7 @@ interface TeamStats {
 interface GroupData {
   [key: string]: TeamStats[];
 }
-// Gruppenzuordnung
+// all teams in their groups
 const groupMapping: GroupMapping = {
   A: ["Deutschland", "Schottland", "Ungarn", "Schweiz"],
   B: ["Spanien", "Kroatien", "Italien", "Albanien"],
@@ -99,7 +99,7 @@ const groupMapping: GroupMapping = {
   F: ["Türkei", "Georgien", "Portugal", "Tschechien"],
 };
 
-// Leeres Gruppen-Match-Objekt
+// empty groupMatches Object
 const groupMatches: Record<string, any[]> = {
   A: [],
   B: [],
@@ -108,6 +108,11 @@ const groupMatches: Record<string, any[]> = {
   E: [],
   F: [],
 };
+
+/**
+ * Component rendering Cards with Group component in it. It gets all the data needed and gives it to Group component.
+ * @returns JSX for GroupData.
+ */
 const GroupData = () => {
   const context = useContext(MatchDataContext);
   if (!context) {
@@ -124,11 +129,14 @@ const GroupData = () => {
   checkForUpdate(2);
   checkForUpdate(3);
 
-  // Spieltagsdaten aller Gruppen in groupMatches
+  // matchday data of all groups in groupMatches
   transformMatchday(matchData[0], 1);
   transformMatchday(matchData[1], 2);
   transformMatchday(matchData[2], 3);
 
+  /**
+   * all groups with their teams and default points and goal difference
+   */
   const groups: GroupData = {
     A: [
       { name: "Deutschland", points: 0, goalDifference: 0 },
@@ -168,7 +176,7 @@ const GroupData = () => {
     ],
   };
 
-  // Daten aller Spiele einer Gruppe nach den Benötigten filtern/ transformieren
+  // filter/transform data from all games in a group according to what is needed
   const transformData = (data: Match[]): TransformedData[] => {
     const groupedData: { [key: number]: TransformedData } = {};
 
@@ -196,7 +204,7 @@ const GroupData = () => {
 
       // Adding score if the match has ended and results are available
       if (matchResults.length > 0) {
-        const endResult = matchResults.find((result) => result.resultOrderID === 2); // Endergebnis
+        const endResult = matchResults.find((result) => result.resultOrderID === 2);
         if (endResult) {
           transformedMatch.scoreTeam1 = endResult.pointsTeam1;
           transformedMatch.scoreTeam2 = endResult.pointsTeam2;
@@ -215,7 +223,7 @@ const GroupData = () => {
     return Object.values(groupedData).sort((a, b) => a.matchday - b.matchday);
   };
 
-  // Aktuelle Tabelle
+  // current table
   Object.keys(groupMatches).map((key: string) => {
     let tmp = transformData(groupMatches[key]);
     tmp.forEach((matchday: TransformedData) => {
@@ -252,7 +260,7 @@ const GroupData = () => {
   );
 };
 
-// fügt Spieldaten in groupMatches hinzu
+// adds game data to groupMatches
 function transformMatchday(matchday: any, day: number) {
   matchday.forEach((match: any) => {
     let addedToGroup = false;
@@ -270,7 +278,7 @@ function transformMatchday(matchday: any, day: number) {
   });
 }
 
-// Spiele vergleichen
+// compare games
 function isEqualMatch(match1: any, match2: any): boolean {
   return (
     (match1.team1.teamName === match2.team1.teamName && match1.team2.teamName === match2.team2.teamName) ||
@@ -278,7 +286,7 @@ function isEqualMatch(match1: any, match2: any): boolean {
   );
 }
 
-// Tabellenstats updaten
+// update table stats
 function updateTeamStats(teamStats: TeamStats, goalsFor: number, goalsAgainst: number, points: number) {
   teamStats.points += points;
   teamStats.goalDifference += goalsFor - goalsAgainst;
