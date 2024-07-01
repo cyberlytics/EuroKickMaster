@@ -2,11 +2,11 @@
 import React from 'react';
 import { render, screen,waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import Home from '../app/page'; // Passe den Pfad entsprechend deiner Projektstruktur an
+import Home from '../app/page';
 import { ThemeProvider } from '@mui/material';
-import theme from '../app/styles/theme'; // Passe den Pfad entsprechend deiner Projektstruktur an
+import theme from '../app/styles/theme'; 
 import { MatchDataProvider } from '../app/context/MatchDataContext';
-import useCheckIfUserCreated from '../app/server/checkUser'; // Passe den Pfad entsprechend deiner Projektstruktur an
+import useCheckIfUserCreated from '../app/server/checkUser';
 import { ClerkProvider } from '@clerk/nextjs';
 
 
@@ -37,22 +37,19 @@ describe('Home Page', () => {
       );
 
       // Assertions für Hauptüberschriften und Abschnitte
-      expect(screen.getByText(/Euro Kick Master/i)).toBeInTheDocument(); // Hauptüberschrift
-      expect(screen.getByText(/Willkommen zu Euro Kick Master!/i)).toBeInTheDocument(); // Untertitel
-      expect(screen.getByText(/Gruppenphase/i)).toBeInTheDocument(); // Abschnittstitel
-      expect(screen.getByText(/Turnierbaum/i)).toBeInTheDocument(); // Abschnittstitel
-      expect(screen.getByText(/Rangliste/i)).toBeInTheDocument(); // Abschnittstitel
-      expect(screen.getByText(/Support/i)).toBeInTheDocument(); // Abschnittstitel
-
+      expect(screen.getByText(/Euro Kick Master/i)).toBeInTheDocument();
+      expect(screen.getByText(/Willkommen zu Euro Kick Master!/i)).toBeInTheDocument();
+      expect(screen.getByText(/Gruppenphase/i)).toBeInTheDocument(); 
+      expect(screen.getByText(/Turnierbaum/i)).toBeInTheDocument(); 
+      expect(screen.getByText(/Rangliste/i)).toBeInTheDocument(); 
+      expect(screen.getByText(/Support/i)).toBeInTheDocument(); 
       // Assertions für Links
       expect(screen.getByRole('link', { name: /Gruppenphase/i })).toHaveAttribute('href', '/groups');
       expect(screen.getByRole('link', { name: /Turnierbaum/i })).toHaveAttribute('href', '/kotree');
       expect(screen.getByRole('link', { name: /Rangliste/i })).toHaveAttribute('href', '/leaderboard');
-
       // Assertions für den Support-Abschnitt
       expect(screen.getByText(/Wenn Sie Fragen oder Probleme haben/i)).toBeInTheDocument();
       expect(screen.getByText(/Viel Spaß und viel Erfolg bei Ihrem Euro Kick Master!/i)).toBeInTheDocument();
-
       // Mock-Funktion für useCheckIfUserCreated prüfen
       expect(useCheckIfUserCreated).toHaveBeenCalled();
     }

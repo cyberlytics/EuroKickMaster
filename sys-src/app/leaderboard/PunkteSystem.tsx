@@ -19,7 +19,7 @@ async function fetchPlayersAndTips(): Promise<{ players: Player[], tips: Tipp[] 
   }
 }
 
-const useCheckResultsAndUpdatePoints = () => {
+export const useCheckResultsAndUpdatePoints = () => {
   const context = useContext(MatchDataContext);
   const user = useUser();
 

@@ -2,7 +2,7 @@
 
 import React, { createContext, ReactNode, useEffect, useState } from "react";
 
-interface MatchDataContextProps {
+export interface MatchDataContextProps {
   matchData: any[] | null;
   checkForUpdate: (matchday: number) => void;
 }
