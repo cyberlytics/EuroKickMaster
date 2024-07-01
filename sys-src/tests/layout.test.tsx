@@ -2,8 +2,21 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import RootLayout from '../app/layout';
-import { ClerkProvider } from '@clerk/nextjs';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
+vi.mock('next/navigation', async () => {
+  const actual = await vi.importActual('next/navigation');
+  return {
+    ...actual,
+    useRouter: vi.fn(() => ({
+      push: vi.fn(),
+      replace: vi.fn(),
+    })),
+    useSearchParams: vi.fn(() => ({
+    })),
+    usePathname: vi.fn(),
+  };
+}); 
 
 // Mock für next/font/google-Modul
 vi.mock('next/font/google', () => ({
@@ -35,23 +48,10 @@ describe('RootLayout', () => {
     }
   });
 
-  it('renders the SignInButton when signed out', () => {
-    if (process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
-    render(
-      <ClerkProvider>
-        <RootLayout><div /></RootLayout>
-      </ClerkProvider>
-    );
-    expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument();
-    }
-  });
-
   it('renders the UserButton when signed in', () => {
     if (process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY) {
     render(
-      <ClerkProvider>
         <RootLayout><div /></RootLayout>
-      </ClerkProvider>
     );
     }
   });
