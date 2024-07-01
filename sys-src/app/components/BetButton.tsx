@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Button, CircularProgress } from '@mui/material';
 
 interface BetButtonProps {
-  index?: number;
-  handleBetClick: (index?: number) => void;
+  index: number;
+  handleBetClick: (index: number) => Promise<void>;
   isDisabled?: boolean;
 }
 
@@ -15,8 +15,6 @@ const BetButton = ({ index, handleBetClick, isDisabled }: BetButtonProps) => {
 
     if (index !== undefined) {
       handleBetClick(index);
-    } else {
-      handleBetClick();
     }
 
     setTimeout(() => {

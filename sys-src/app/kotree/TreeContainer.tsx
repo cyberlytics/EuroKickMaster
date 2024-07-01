@@ -59,12 +59,12 @@ const KOTree = () => {
                   awayTeam={achtelfinals[7].team2.teamName}
                   actualScoreHome={
                     achtelfinals[7].matchIsFinished
-                      ? achtelfinals[7].matchResults[0].pointsTeam1
+                      ? achtelfinals[7].matchResults[achtelfinals[7].matchResults.length - 1].pointsTeam1
                       : undefined
                   }
                   actualScoreAway={
                     achtelfinals[7].matchIsFinished
-                      ? achtelfinals[7].matchResults[0].pointsTeam2
+                      ? achtelfinals[7].matchResults[achtelfinals[7].matchResults.length - 1].pointsTeam2
                       : undefined
                   }
                   date={achtelfinals[7].matchDateTime}
@@ -85,12 +85,12 @@ const KOTree = () => {
                   awayTeam={achtelfinals[6].team2.teamName}
                   actualScoreHome={
                     achtelfinals[6].matchIsFinished
-                      ? achtelfinals[6].matchResults[0].pointsTeam1
+                      ? achtelfinals[6].matchResults[achtelfinals[6].matchResults.length - 1].pointsTeam1
                       : undefined
                   }
                   actualScoreAway={
                     achtelfinals[6].matchIsFinished
-                      ? achtelfinals[6].matchResults[0].pointsTeam2
+                      ? achtelfinals[6].matchResults[achtelfinals[6].matchResults.length - 1].pointsTeam2
                       : undefined
                   }
                   date={achtelfinals[6].matchDateTime}
@@ -111,12 +111,12 @@ const KOTree = () => {
                   awayTeam={achtelfinals[2].team2.teamName}
                   actualScoreHome={
                     achtelfinals[2].matchIsFinished
-                      ? achtelfinals[2].matchResults[0].pointsTeam1
+                      ? achtelfinals[2].matchResults[achtelfinals[2].matchResults.length - 1].pointsTeam1
                       : undefined
                   }
                   actualScoreAway={
                     achtelfinals[2].matchIsFinished
-                      ? achtelfinals[2].matchResults[0].pointsTeam2
+                      ? achtelfinals[2].matchResults[achtelfinals[2].matchResults.length - 1].pointsTeam2
                       : undefined
                   }
                   date={achtelfinals[2].matchDateTime}
@@ -137,12 +137,12 @@ const KOTree = () => {
                   awayTeam={achtelfinals[0].team2.teamName}
                   actualScoreHome={
                     achtelfinals[0].matchIsFinished
-                      ? achtelfinals[0].matchResults[0].pointsTeam1
+                      ? achtelfinals[0].matchResults[achtelfinals[0].matchResults.length - 1].pointsTeam1
                       : undefined
                   }
                   actualScoreAway={
                     achtelfinals[0].matchIsFinished
-                      ? achtelfinals[0].matchResults[0].pointsTeam2
+                      ? achtelfinals[0].matchResults[achtelfinals[0].matchResults.length - 1].pointsTeam2
                       : undefined
                   }
                   date={achtelfinals[0].matchDateTime}
@@ -170,12 +170,12 @@ const KOTree = () => {
                 awayTeam={viertlfinals[3].team2.teamName}
                 actualScoreHome={
                   viertlfinals[3].matchIsFinished
-                    ? viertlfinals[3].matchResults[0].pointsTeam1
+                    ? viertlfinals[3].matchResults[viertlfinals[3].matchResults.length - 1].pointsTeam1
                     : undefined
                 }
                 actualScoreAway={
                   viertlfinals[3].matchIsFinished
-                    ? viertlfinals[3].matchResults[0].pointsTeam2
+                    ? viertlfinals[3].matchResults[viertlfinals[3].matchResults.length - 1].pointsTeam2
                     : undefined
                 }
                 date={viertlfinals[3].matchDateTime}
@@ -191,20 +191,20 @@ const KOTree = () => {
               }}
             >
               <KOMatch
-                matchID={viertlfinals[1].matchID}
-                homeTeam={viertlfinals[1].team1.teamName}
-                awayTeam={viertlfinals[1].team2.teamName}
+                matchID={viertlfinals[2].matchID}
+                homeTeam={viertlfinals[2].team1.teamName}
+                awayTeam={viertlfinals[2].team2.teamName}
                 actualScoreHome={
-                  viertlfinals[1].matchIsFinished
-                    ? viertlfinals[1].matchResults[0].pointsTeam1
+                  viertlfinals[2].matchIsFinished
+                    ? viertlfinals[2].matchResults[viertlfinals[2].matchResults.length - 1].pointsTeam1
                     : undefined
                 }
                 actualScoreAway={
-                  viertlfinals[1].matchIsFinished
-                    ? viertlfinals[1].matchResults[0].pointsTeam2
+                  viertlfinals[2].matchIsFinished
+                    ? viertlfinals[2].matchResults[viertlfinals[2].matchResults.length - 1].pointsTeam2
                     : undefined
                 }
-                date={viertlfinals[1].matchDateTime}
+                date={viertlfinals[2].matchDateTime}
               />
             </Box>
           </Box>
@@ -226,12 +226,12 @@ const KOTree = () => {
                 awayTeam={match.team2.teamName}
                 actualScoreHome={
                   match.matchIsFinished
-                    ? match.matchResults[0].pointsTeam1
+                    ? match.matchResults[match.matchResults.length - 1].pointsTeam1
                     : undefined
                 }
                 actualScoreAway={
                   match.matchIsFinished
-                    ? match.matchResults[0].pointsTeam2
+                    ? match.matchResults[match.matchResults.length - 1].pointsTeam2
                     : undefined
                 }
                 date={match.matchDateTime}
@@ -250,12 +250,12 @@ const KOTree = () => {
               awayTeam={finale[0].team2.teamName}
               actualScoreHome={
                 finale[0].matchIsFinished
-                  ? finale[0].matchResults[0].pointsTeam1
+                  ? finale[0].matchResults[finale[0].matchResults.length - 1].pointsTeam1
                   : undefined
               }
               actualScoreAway={
                 finale[0].matchIsFinished
-                  ? finale[0].matchResults[0].pointsTeam2
+                  ? finale[0].matchResults[finale[0].matchResults.length - 1].pointsTeam2
                   : undefined
               }
               date={finale[0].matchDateTime}
@@ -280,12 +280,12 @@ const KOTree = () => {
                 awayTeam={match.team2.teamName}
                 actualScoreHome={
                   match.matchIsFinished
-                    ? match.matchResults[0].pointsTeam1
+                    ? match.matchResults[match.matchResults.length - 1].pointsTeam1
                     : undefined
                 }
                 actualScoreAway={
                   match.matchIsFinished
-                    ? match.matchResults[0].pointsTeam2
+                    ? match.matchResults[match.matchResults.length - 1].pointsTeam2
                     : undefined
                 }
                 date={match.matchDateTime}
@@ -313,12 +313,12 @@ const KOTree = () => {
                 awayTeam={viertlfinals[1].team2.teamName}
                 actualScoreHome={
                   viertlfinals[1].matchIsFinished
-                    ? viertlfinals[1].matchResults[0].pointsTeam1
+                    ? viertlfinals[1].matchResults[viertlfinals[1].matchResults.length - 1].pointsTeam1
                     : undefined
                 }
                 actualScoreAway={
                   viertlfinals[1].matchIsFinished
-                    ? viertlfinals[1].matchResults[0].pointsTeam2
+                    ? viertlfinals[1].matchResults[viertlfinals[1].matchResults.length - 1].pointsTeam2
                     : undefined
                 }
                 date={viertlfinals[1].matchDateTime}
@@ -339,12 +339,12 @@ const KOTree = () => {
                 awayTeam={viertlfinals[0].team2.teamName}
                 actualScoreHome={
                   viertlfinals[0].matchIsFinished
-                    ? viertlfinals[0].matchResults[0].pointsTeam1
+                    ? viertlfinals[0].matchResults[viertlfinals[0].matchResults.length - 1].pointsTeam1
                     : undefined
                 }
                 actualScoreAway={
                   viertlfinals[0].matchIsFinished
-                    ? viertlfinals[0].matchResults[0].pointsTeam2
+                    ? viertlfinals[0].matchResults[viertlfinals[0].matchResults.length - 1].pointsTeam2
                     : undefined
                 }
                 date={viertlfinals[0].matchDateTime}
@@ -370,12 +370,12 @@ const KOTree = () => {
                   awayTeam={achtelfinals[5].team2.teamName}
                   actualScoreHome={
                     achtelfinals[5].matchIsFinished
-                      ? achtelfinals[5].matchResults[0].pointsTeam1
+                      ? achtelfinals[5].matchResults[achtelfinals[5].matchResults.length - 1].pointsTeam1
                       : undefined
                   }
                   actualScoreAway={
                     achtelfinals[5].matchIsFinished
-                      ? achtelfinals[5].matchResults[0].pointsTeam2
+                      ? achtelfinals[5].matchResults[achtelfinals[5].matchResults.length - 1].pointsTeam2
                       : undefined
                   }
                   date={achtelfinals[5].matchDateTime}
@@ -396,12 +396,12 @@ const KOTree = () => {
                   awayTeam={achtelfinals[4].team2.teamName}
                   actualScoreHome={
                     achtelfinals[4].matchIsFinished
-                      ? achtelfinals[4].matchResults[0].pointsTeam1
+                      ? achtelfinals[4].matchResults[achtelfinals[4].matchResults.length - 1].pointsTeam1
                       : undefined
                   }
                   actualScoreAway={
                     achtelfinals[4].matchIsFinished
-                      ? achtelfinals[4].matchResults[0].pointsTeam2
+                      ? achtelfinals[4].matchResults[achtelfinals[4].matchResults.length - 1].pointsTeam2
                       : undefined
                   }
                   date={achtelfinals[4].matchDateTime}
@@ -422,12 +422,12 @@ const KOTree = () => {
                   awayTeam={achtelfinals[3].team2.teamName}
                   actualScoreHome={
                     achtelfinals[3].matchIsFinished
-                      ? achtelfinals[3].matchResults[0].pointsTeam1
+                      ? achtelfinals[3].matchResults[achtelfinals[3].matchResults.length - 1].pointsTeam1
                       : undefined
                   }
                   actualScoreAway={
                     achtelfinals[3].matchIsFinished
-                      ? achtelfinals[3].matchResults[0].pointsTeam2
+                      ? achtelfinals[3].matchResults[achtelfinals[3].matchResults.length - 1].pointsTeam2
                       : undefined
                   }
                   date={achtelfinals[3].matchDateTime}
@@ -448,12 +448,12 @@ const KOTree = () => {
                   awayTeam={achtelfinals[1].team2.teamName}
                   actualScoreHome={
                     achtelfinals[1].matchIsFinished
-                      ? achtelfinals[1].matchResults[0].pointsTeam1
+                      ? achtelfinals[1].matchResults[achtelfinals[1].matchResults.length - 1].pointsTeam1
                       : undefined
                   }
                   actualScoreAway={
                     achtelfinals[1].matchIsFinished
-                      ? achtelfinals[1].matchResults[0].pointsTeam2
+                      ? achtelfinals[1].matchResults[achtelfinals[1].matchResults.length - 1].pointsTeam2
                       : undefined
                   }
                   date={achtelfinals[1].matchDateTime}

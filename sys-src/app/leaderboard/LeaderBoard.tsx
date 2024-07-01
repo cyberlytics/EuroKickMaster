@@ -10,11 +10,17 @@ import Paper from '@mui/material/Paper';
 import { Player } from '../server/db/interfaces';
 import { CircularProgress } from '@mui/material';
 
+// Leaderboard data
 interface LeaderboardTableProps {
   players: Player[];
   loading: boolean;
 }
 
+/**
+ * Sorts the players by points.
+ * @param players The list of players.
+ * @returns The sorted list of players.
+ */
 const getSortedPlayers = (players: Player[]): Player[] => {
   if (!players) {
     return [];
@@ -23,6 +29,11 @@ const getSortedPlayers = (players: Player[]): Player[] => {
   }
 };
 
+/**
+ * Returns a LeaderboardTable with the Players
+ * @param param The list of players and the loading state.
+ * @returns A leaderboard component.
+ */
 const LeaderboardTable = ({ players, loading }: LeaderboardTableProps) => {
   const sortedRows = getSortedPlayers(players);
 
