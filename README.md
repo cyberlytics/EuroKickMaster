@@ -7,14 +7,14 @@ Für einen korrekten Tipp des exakten Endergebnisses werden 3 Punkte vergeben. W
 
 ### Installation
 
-Dazu navigiert man im Projektverzeichnis zum Ordner "sys-src" und führt im Terminal den Befehl "npm install" aus, um die notwendigen Abhängigkeiten zu installieren. Anschließend wird das Projekt mit dem Befehl "npm run dev" im Entwicklermodus gestartet. Mit "npm run build" und "npm run start" wird der Produktionscode erstellt. 
+Dazu navigiert man im Projektverzeichnis zum Ordner *sys-src* und führt im Terminal den Befehl *npm install* aus, um die notwendigen Abhängigkeiten zu installieren. Anschließend wird das Projekt mit dem Befehl *npm run dev* im Entwicklermodus gestartet. Mit *npm run build* und *npm run start* wird der Produktionscode erstellt. 
 
 Um das Projekt mit Docker zu starten muss man folgende Befehle ausführen:
 - docker-compose up  und flag --build für neues Builden
 
 ### Umgebungsvariablen 
 
-Außerdem sind mehere Umgebungsvariablen nötig:
+Außerdem sind mehere Umgebungsvariablen nötig. Dazu können sie eine *.env* Datei in *sys-src* anlegen und den unteren Code einfügen.
 - für Clerk
 - für Datenbank Vercel 
 
