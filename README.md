@@ -14,7 +14,7 @@ Um das Projekt mit Docker zu starten muss man folgende Befehle ausführen:
 
 ### Umgebungsvariablen 
 
-Außerdem nicht mehere Umgebungsvariablen nötig:
+Außerdem sind mehere Umgebungsvariablen nötig:
 - für Clerk
 - für Datenbank Vercel 
 
