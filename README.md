@@ -18,6 +18,7 @@ Außerdem nicht mehere Umgebungsvariablen nötig:
 - für Clerk
 - für Datenbank Vercel 
 
+```
 POSTGRES_DATABASE="--"
 POSTGRES_HOST="--"
 POSTGRES_PASSWORD="--"
@@ -29,4 +30,5 @@ POSTGRES_USER="--"
 NEXT_PUBLIC_CLERK_FRONTEND_API="-"
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY="--"
 CLERK_SECRET_KEY="--"
+```
 
